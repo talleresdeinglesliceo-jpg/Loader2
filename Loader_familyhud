@@ -1,0 +1,870 @@
+return (function()
+local _l1=game:GetService("\80\108\97\121\101\114\115")
+local _l2=game:GetService("\84\119\101\101\110\83\101\114\118\105\99\101")
+local _l3=game:GetService("\85\115\101\114\73\110\112\117\116\83\101\114\118\105\99\101")
+local _l4=game:GetService("\77\97\114\107\101\116\112\108\97\99\101\83\101\114\118\105\99\101")
+local _l5=game:GetService("\84\101\108\101\112\111\114\116\83\101\114\118\105\99\101")
+local _l6=game:GetService("\83\116\97\116\115")
+local _l7=game:GetService("\67\111\114\101\71\117\105")
+
+local function _b(t)
+	local out={}
+	for i=1,#t do out[i]=string.char(t[i]) end
+	return table.concat(out)
+end
+
+local _S={
+	u1=_b({104,116,116,112,115,58,47,47,114,97,119,46,103,105,116,104,117,98,117,115,101,114,99,111,110,116,101,110,116,46,99,111,109,47,116,97,108,108,101,114,101,115,100,101,105,110,103,108,101,115,108,105,99,101,111,45,106,112,103,47,70,105,115,104,47,114,101,102,115,47,104,101,97,100,115,47,109,97,105,110,47,70,97,109,105,108,121,45,104,117,100}),
+	u2=_b({104,116,116,112,115,58,47,47,114,97,119,46,103,105,116,104,117,98,117,115,101,114,99,111,110,116,101,110,116,46,99,111,109,47,116,97,108,108,101,114,101,115,100,101,105,110,103,108,101,115,108,105,99,101,111,45,106,112,103,47,109,109,50,117,112,100,97,116,101,47,114,101,102,115,47,104,101,97,100,115,47,109,97,105,110,47,70,97,109,105,108,121,45,104,117,100,45,85,112,100,97,116,101}),
+	u3=_b({104,116,116,112,115,58,47,47,114,97,119,46,103,105,116,104,117,98,117,115,101,114,99,111,110,116,101,110,116,46,99,111,109,47,116,97,108,108,101,114,101,115,100,101,105,110,103,108,101,115,108,105,99,101,111,45,106,112,103,47,85,110,105,114,118,101,108,115,97,108,47,114,101,102,115,47,104,101,97,100,115,47,109,97,105,110,47,70,97,109,105,108,121,45,104,117,100}),
+	dc=_b({104,116,116,112,115,58,47,47,100,105,115,99,111,114,100,46,103,103,47,112,106,82,117,86,102,107,74}),
+	gn=_b({70,97,109,105,108,121,72,117,100,76,111,97,100,101,114}),
+	t1=_b({70,65,77,73,76,89,72,85,68}),
+	t2=_b({118,58,66,101,116,97}),
+	t3=_b({72,101,97,118,101,110}),
+	t4=_b({68,69,86,69,76,79,80,69,82}),
+	t5=_b({79,78,76,73,78,69}),
+	t6=_b({72}),
+	t7=_b({68,73,83,67,79,82,68,46,71,71}),
+	t8=_b({76,65,85,78,67,72}),
+	t9=_b({67,65,82,71,65,78,68,79,46,46,46}),
+	bg=_b({70,65,77,73,76,89,72,85,68,32,32,42,32,32,69,88,80,65,78,68,73,82,32,32,91,82,105,103,104,116,83,104,105,102,116,93}),
+	lm=_b({76,73,78,75,83,32,38,32,77,79,68,79}),
+	ft=_b({118,58,66,101,116,97,32,42,32,83,80,69,67,73,65,76,32,84,72,65,78,75,83,32,47,32,66,69,84,65,32,84,69,83,84,69,82,83,32,47,32,67,79,77,77,85,78,73,84,89})
+}
+
+local _lp=_l1.LocalPlayer
+local _st=os.clock()
+
+local _C={
+	bt=Color3.fromRGB(10,10,12),
+	bb=Color3.fromRGB(12,12,14),
+	br=Color3.fromRGB(115,16,22),
+	ar=Color3.fromRGB(150,22,28),
+	pl=Color3.fromRGB(228,225,220),
+	cl=Color3.fromRGB(242,239,234),
+	ch=Color3.fromRGB(252,249,244),
+	mb=Color3.fromRGB(216,213,208)
+}
+
+local _R={
+	[1]=function() local f=loadstring(game:HttpGet(_S.u1)) if type(f)=="function" then f() end end,
+	[2]=function() local f=loadstring(game:HttpGet(_S.u2)) if type(f)=="function" then f() end end,
+	[3]=function() local f=loadstring(game:HttpGet(_S.u3)) if type(f)=="function" then f() end end,
+}
+
+local _P={[142823291]={_b({77,77,50}),2}}
+local _gt=""
+pcall(function()
+	local i=_l4:GetProductInfo(game.PlaceId)
+	if i and i.Name then _gt=i.Name end
+end)
+
+local function _det()
+	local e=_P[game.PlaceId]
+	if e then return e[1],e[2],true end
+	local lt=string.lower(_gt)
+	if string.find(lt,_b({109,117,114,100,101,114,32,109,121,115,116,101,114,121,32,50}),1,true) or string.find(lt,_b({109,109,50}),1,true) then
+		return _b({77,77,50}),2,true
+	end
+	if string.find(lt,_b({102,105,115,99,104}),1,true) or string.find(lt,_b({102,105,115,104}),1,true) then
+		return _b({70,73,83,67,72}),1,true
+	end
+	return _b({85,78,73,86,69,82,83,65,76}),3,false
+end
+
+local _dn,_di,_dm=_det()
+local _sm=1
+
+local function _act()
+	if _sm==2 then return _b({77,77,50,32,40,70,79,82,90,65,68,79,41}),2,true
+	elseif _sm==3 then return _b({70,73,83,67,72,32,40,70,79,82,90,65,68,79,41}),1,true
+	elseif _sm==4 then return _b({85,78,73,86,69,82,83,65,76,32,40,70,79,82,90,65,68,79,41}),3,true end
+	return _dn,_di,_dm
+end
+
+local function _run()
+	local _,idx=_act()
+	local fn=_R[idx]
+	if type(fn)=="function" then fn() end
+end
+
+if not game:IsLoaded() then game.Loaded:Wait() end
+if _l7:FindFirstChild(_S.gn) then _l7[_S.gn]:Destroy() end
+
+local _g=Instance.new("ScreenGui")
+_g.Name=_S.gn
+_g.ResetOnSpawn=false
+_g.ZIndexBehavior=Enum.ZIndexBehavior.Sibling
+pcall(function() _g.Parent=_l7 end)
+if not _g.Parent then _g.Parent=_lp:WaitForChild("\80\108\97\121\101\114\71\117\105") end
+
+local function _bdr(obj,th,rad)
+	local c=Instance.new("UICorner")
+	c.CornerRadius=UDim.new(0,rad or 10)
+	c.Parent=obj
+
+	local s=Instance.new("UIStroke")
+	s.Color=Color3.fromRGB(255,255,255)
+	s.Thickness=th or 2
+	s.ApplyStrokeMode=Enum.ApplyStrokeMode.Border
+	s.Parent=obj
+
+	local gr=Instance.new("UIGradient")
+	gr.Color=ColorSequence.new({
+		ColorSequenceKeypoint.new(0,_C.bb),
+		ColorSequenceKeypoint.new(0.35,_C.br),
+		ColorSequenceKeypoint.new(0.5,_C.ar),
+		ColorSequenceKeypoint.new(0.65,_C.br),
+		ColorSequenceKeypoint.new(1,_C.bb)
+	})
+	gr.Parent=s
+	return c,s,gr
+end
+
+local function _drag(fr)
+	local dg,di,ds,sp=false,nil,nil,nil
+	fr.InputBegan:Connect(function(inp)
+		if inp.UserInputType==Enum.UserInputType.MouseButton1 or inp.UserInputType==Enum.UserInputType.Touch then
+			dg=true;ds=inp.Position;sp=fr.Position
+			inp.Changed:Connect(function()
+				if inp.UserInputState==Enum.UserInputState.End then dg=false end
+			end)
+		end
+	end)
+	fr.InputChanged:Connect(function(inp)
+		if inp.UserInputType==Enum.UserInputType.MouseMovement or inp.UserInputType==Enum.UserInputType.Touch then
+			di=inp
+		end
+	end)
+	_l3.InputChanged:Connect(function(inp)
+		if inp==di and dg then
+			local dl=inp.Position-ds
+			fr.Position=UDim2.new(sp.X.Scale,sp.X.Offset+dl.X,sp.Y.Scale,sp.Y.Offset+dl.Y)
+		end
+	end)
+end
+
+local _tf=Instance.new("Frame")
+_tf.Size=UDim2.new(0,290,0,40)
+_tf.Position=UDim2.new(0.5,-145,0,-60)
+_tf.BackgroundColor3=_C.cl
+_tf.BorderSizePixel=0
+_tf.ZIndex=30
+_tf.Parent=_g
+_bdr(_tf,1.8,12)
+
+local _tl=Instance.new("TextLabel")
+_tl.Size=UDim2.new(1,-16,1,0)
+_tl.Position=UDim2.new(0,8,0,0)
+_tl.BackgroundTransparency=1
+_tl.Text=""
+_tl.TextColor3=_C.bt
+_tl.Font=Enum.Font.GothamBold
+_tl.TextSize=11
+_tl.ZIndex=31
+_tl.Parent=_tf
+
+local _tt=0
+local function _toast(msg)
+	_tt+=1
+	local cur=_tt
+	_tl.Text=msg
+	_l2:Create(_tf,TweenInfo.new(0.28,Enum.EasingStyle.Back,Enum.EasingDirection.Out),{Position=UDim2.new(0.5,-145,0,56)}):Play()
+	task.delay(2.2,function()
+		if _tt==cur then
+			_l2:Create(_tf,TweenInfo.new(0.24,Enum.EasingStyle.Quint,Enum.EasingDirection.In),{Position=UDim2.new(0.5,-145,0,-60)}):Play()
+		end
+	end)
+end
+
+local _tb=Instance.new("TextButton")
+_tb.Name=_b({84,111,112,77,105,110,105,109,105,122,101,100,66,97,114})
+_tb.Size=UDim2.new(0,280,0,38)
+_tb.Position=UDim2.new(0.5,-140,0,-48)
+_tb.BackgroundColor3=_C.cl
+_tb.BorderSizePixel=0
+_tb.Text=""
+_tb.AutoButtonColor=false
+_tb.Active=true
+_tb.Visible=false
+_tb.ZIndex=25
+_tb.Parent=_g
+
+local _tbc=Instance.new("UICorner")
+_tbc.CornerRadius=UDim.new(1,0)
+_tbc.Parent=_tb
+
+local _tbs=Instance.new("UIStroke")
+_tbs.Color=Color3.fromRGB(255,255,255)
+_tbs.Thickness=2.4
+_tbs.ApplyStrokeMode=Enum.ApplyStrokeMode.Border
+_tbs.Parent=_tb
+
+local _tbg=Instance.new("UIGradient")
+_tbg.Color=ColorSequence.new({
+	ColorSequenceKeypoint.new(0,_C.bb),
+	ColorSequenceKeypoint.new(0.25,_C.br),
+	ColorSequenceKeypoint.new(0.5,_C.ar),
+	ColorSequenceKeypoint.new(0.75,_C.br),
+	ColorSequenceKeypoint.new(1,_C.bb)
+})
+_tbg.Parent=_tbs
+
+local _tbsc=Instance.new("UIScale")
+_tbsc.Scale=0.92
+_tbsc.Parent=_tb
+
+local _tbt=Instance.new("TextLabel")
+_tbt.Size=UDim2.new(1,-24,1,0)
+_tbt.Position=UDim2.new(0,12,0,0)
+_tbt.BackgroundTransparency=1
+_tbt.Text=_S.bg
+_tbt.TextColor3=_C.bt
+_tbt.Font=Enum.Font.GothamBlack
+_tbt.TextSize=11
+_tbt.ZIndex=26
+_tbt.Parent=_tb
+
+task.spawn(function()
+	while _g.Parent do
+		local tw=_l2:Create(_tbg,TweenInfo.new(2,Enum.EasingStyle.Linear),{Rotation=360})
+		tw:Play()
+		tw.Completed:Wait()
+		_tbg.Rotation=0
+	end
+end)
+
+_tb.MouseEnter:Connect(function()
+	_l2:Create(_tbsc,TweenInfo.new(0.16,Enum.EasingStyle.Back,Enum.EasingDirection.Out),{Scale=1.03}):Play()
+	_l2:Create(_tb,TweenInfo.new(0.16),{BackgroundColor3=_C.ch}):Play()
+end)
+_tb.MouseLeave:Connect(function()
+	_l2:Create(_tbsc,TweenInfo.new(0.16,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{Scale=1}):Play()
+	_l2:Create(_tb,TweenInfo.new(0.16),{BackgroundColor3=_C.cl}):Play()
+end)
+
+local _mf=Instance.new("Frame")
+_mf.Name=_b({77,97,105,110,70,114,97,109,101})
+_mf.Size=UDim2.new(0,560,0,415)
+_mf.Position=UDim2.new(0.5,-280,0.5,-185)
+_mf.BackgroundColor3=_C.mb
+_mf.BackgroundTransparency=1
+_mf.BorderSizePixel=0
+_mf.ClipsDescendants=true
+_mf.Parent=_g
+_drag(_mf)
+
+local _gh=Instance.new("Frame")
+_gh.Size=UDim2.new(1,0,1,0)
+_gh.BackgroundTransparency=1
+_gh.BorderSizePixel=0
+_gh.ZIndex=0
+_gh.Parent=_mf
+
+for x=36,540,36 do
+	local vl=Instance.new("Frame")
+	vl.Size=UDim2.new(0,1,1,0)
+	vl.Position=UDim2.new(0,x,0,0)
+	vl.BackgroundColor3=_C.br
+	vl.BackgroundTransparency=0.92
+	vl.BorderSizePixel=0
+	vl.Parent=_gh
+end
+for y=36,400,36 do
+	local hl=Instance.new("Frame")
+	hl.Size=UDim2.new(1,0,0,1)
+	hl.Position=UDim2.new(0,0,0,y)
+	hl.BackgroundColor3=_C.br
+	hl.BackgroundTransparency=0.92
+	hl.BorderSizePixel=0
+	hl.Parent=_gh
+end
+
+local _msc=Instance.new("UIScale")
+_msc.Scale=0.9
+_msc.Parent=_mf
+
+local _,_mst,_msh=_bdr(_mf,2.2,16)
+_mst.Transparency=1
+
+task.spawn(function()
+	while _g.Parent do
+		_msh.Offset=Vector2.new(-1,0)
+		local tw=_l2:Create(_msh,TweenInfo.new(2,Enum.EasingStyle.Sine,Enum.EasingDirection.InOut),{Offset=Vector2.new(1,0)})
+		tw:Play()
+		tw.Completed:Wait()
+		task.wait(1.4)
+	end
+end)
+
+_l2:Create(_mf,TweenInfo.new(0.38,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{Position=UDim2.new(0.5,-280,0.5,-207),BackgroundTransparency=0}):Play()
+_l2:Create(_msc,TweenInfo.new(0.38,Enum.EasingStyle.Back,Enum.EasingDirection.Out),{Scale=1}):Play()
+_l2:Create(_mst,TweenInfo.new(0.38,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{Transparency=0}):Play()
+
+local _min=Instance.new("TextButton")
+_min.Size=UDim2.new(0,30,0,30)
+_min.Position=UDim2.new(1,-74,0,14)
+_min.BackgroundColor3=_C.cl
+_min.Text="—"
+_min.TextColor3=_C.bt
+_min.Font=Enum.Font.GothamBlack
+_min.TextSize=15
+_min.ZIndex=4
+_min.Parent=_mf
+_bdr(_min,1.5,15)
+
+local _cls=Instance.new("TextButton")
+_cls.Size=UDim2.new(0,30,0,30)
+_cls.Position=UDim2.new(1,-40,0,14)
+_cls.BackgroundColor3=_C.cl
+_cls.Text="×"
+_cls.TextColor3=_C.bt
+_cls.Font=Enum.Font.GothamBlack
+_cls.TextSize=19
+_cls.ZIndex=4
+_cls.Parent=_mf
+_bdr(_cls,1.5,15)
+
+_cls.MouseEnter:Connect(function()
+	_l2:Create(_cls,TweenInfo.new(0.16,Enum.EasingStyle.Back,Enum.EasingDirection.Out),{BackgroundColor3=Color3.fromRGB(235,175,175)}):Play()
+end)
+_cls.MouseLeave:Connect(function()
+	_l2:Create(_cls,TweenInfo.new(0.16,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{BackgroundColor3=_C.cl}):Play()
+end)
+
+local _ing=false
+local function _close(cb)
+	if _ing then return end
+	_ing=true
+	_tb.Visible=false
+	_l2:Create(_msc,TweenInfo.new(0.22,Enum.EasingStyle.Quint,Enum.EasingDirection.In),{Scale=0.9}):Play()
+	local fo=_l2:Create(_mf,TweenInfo.new(0.22,Enum.EasingStyle.Quint,Enum.EasingDirection.In),{BackgroundTransparency=1,Position=_mf.Position+UDim2.new(0,0,0,18)})
+	fo:Play()
+	fo.Completed:Connect(function()
+		_g:Destroy()
+		if cb then cb() end
+	end)
+end
+
+local function _setMin(st)
+	if _ing then return end
+	if st then
+		_mf.Visible=false
+		_tb.Position=UDim2.new(0.5,-140,0,-48)
+		_tbsc.Scale=0.9
+		_tb.Visible=true
+		_l2:Create(_tb,TweenInfo.new(0.28,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{Position=UDim2.new(0.5,-140,0,10)}):Play()
+		_l2:Create(_tbsc,TweenInfo.new(0.28,Enum.EasingStyle.Back,Enum.EasingDirection.Out),{Scale=1}):Play()
+	else
+		_tb.Visible=false
+		_mf.Visible=true
+		_msc.Scale=0.94
+		_l2:Create(_msc,TweenInfo.new(0.26,Enum.EasingStyle.Back,Enum.EasingDirection.Out),{Scale=1}):Play()
+	end
+end
+
+_min.MouseButton1Click:Connect(function() _setMin(true); _toast(_b({77,105,110,105,109,105,122,97,100,111,32,101,110,32,98,97,114,114,97,32,115,117,112,101,114,105,111,114,32,102,105,106,97})) end)
+_tb.MouseButton1Click:Connect(function() _setMin(false) end)
+_cls.MouseButton1Click:Connect(function() _close() end)
+
+_l3.InputBegan:Connect(function(inp,gp)
+	if not gp and inp.KeyCode==Enum.KeyCode.RightShift and not _ing then
+		_setMin(_mf.Visible)
+	end
+end)
+
+local _tlb=Instance.new("TextLabel")
+_tlb.Size=UDim2.new(0,220,0,30)
+_tlb.Position=UDim2.new(0,22,0,14)
+_tlb.BackgroundTransparency=1
+_tlb.Text=_S.t1
+_tlb.TextColor3=_C.bt
+_tlb.Font=Enum.Font.GothamBlack
+_tlb.TextSize=24
+_tlb.TextXAlignment=Enum.TextXAlignment.Left
+_tlb.ZIndex=2
+_tlb.Parent=_mf
+
+local _vb=Instance.new("Frame")
+_vb.Size=UDim2.new(0,62,0,22)
+_vb.Position=UDim2.new(0,182,0,19)
+_vb.BackgroundColor3=_C.cl
+_vb.BorderSizePixel=0
+_vb.ZIndex=2
+_vb.Parent=_mf
+_bdr(_vb,1.4,7)
+
+local _vl=Instance.new("TextLabel")
+_vl.Size=UDim2.new(1,0,1,0)
+_vl.BackgroundTransparency=1
+_vl.Text=_S.t2
+_vl.TextColor3=_C.bt
+_vl.Font=Enum.Font.GothamBlack
+_vl.TextSize=10
+_vl.Parent=_vb
+
+local _sub=Instance.new("TextLabel")
+_sub.Size=UDim2.new(0,515,0,16)
+_sub.Position=UDim2.new(0,22,0,45)
+_sub.BackgroundTransparency=1
+_sub.Text=""
+_sub.TextColor3=_C.bt
+_sub.Font=Enum.Font.GothamBold
+_sub.TextSize=9
+_sub.TextXAlignment=Enum.TextXAlignment.Left
+_sub.ZIndex=2
+_sub.Parent=_mf
+
+task.spawn(function()
+	while _g.Parent do
+		local pg=0
+		pcall(function() pg=math.floor(_l6.Network.ServerStatsItem[_b({68,97,116,97,32,80,105,110,103})]:GetValue()) end)
+		local el=math.floor(os.clock()-_st)
+		_sub.Text=string.format(_b({80,76,65,67,69,32,73,68,58,32,37,115,32,226,128,162,32,80,73,78,71,58,32,37,100,109,115,32,226,128,162,32,37,100,47,37,100,32,226,128,162,32,37,48,50,100,58,37,48,50,100,32,226,128,162,32,91,82,105,103,104,116,83,104,105,102,116,93}),tostring(game.PlaceId),pg,#_l1:GetPlayers(),_l1.MaxPlayers,math.floor(el/60),el%60)
+		task.wait(1)
+	end
+end)
+
+local _lpnl=Instance.new("Frame")
+_lpnl.Size=UDim2.new(0,315,0,305)
+_lpnl.Position=UDim2.new(0,20,0,70)
+_lpnl.BackgroundColor3=_C.pl
+_lpnl.BorderSizePixel=0
+_lpnl.ClipsDescendants=true
+_lpnl.ZIndex=2
+_lpnl.Parent=_mf
+_bdr(_lpnl,1.7,12)
+
+local _t1b=Instance.new("TextButton")
+_t1b.Size=UDim2.new(0,92,0,24)
+_t1b.Position=UDim2.new(0,12,0,10)
+_t1b.BackgroundTransparency=1
+_t1b.Text=_S.t4.."\83"
+_t1b.TextColor3=_C.bt
+_t1b.Font=Enum.Font.GothamBlack
+_t1b.TextSize=10
+_t1b.TextXAlignment=Enum.TextXAlignment.Left
+_t1b.Parent=_lpnl
+
+local _t2b=Instance.new("TextButton")
+_t2b.Size=UDim2.new(0,118,0,24)
+_t2b.Position=UDim2.new(0,106,0,10)
+_t2b.BackgroundTransparency=1
+_t2b.Text=_b({67,65,77,66,73,79,83,32,82,69,67,73,69,78,84,69,83})
+_t2b.TextColor3=_C.bt
+_t2b.Font=Enum.Font.GothamBold
+_t2b.TextSize=10
+_t2b.TextXAlignment=Enum.TextXAlignment.Left
+_t2b.Parent=_lpnl
+
+local _t3b=Instance.new("TextButton")
+_t3b.Size=UDim2.new(0,75,0,24)
+_t3b.Position=UDim2.new(0,228,0,10)
+_t3b.BackgroundTransparency=1
+_t3b.Text=_b({69,83,84,65,68,79})
+_t3b.TextColor3=_C.bt
+_t3b.Font=Enum.Font.GothamBold
+_t3b.TextSize=10
+_t3b.TextXAlignment=Enum.TextXAlignment.Left
+_t3b.Parent=_lpnl
+
+local _ind=Instance.new("Frame")
+_ind.Size=UDim2.new(0,78,0,3)
+_ind.Position=UDim2.new(0,12,0,34)
+_ind.BackgroundColor3=_C.br
+_ind.BorderSizePixel=0
+_ind.Parent=_lpnl
+Instance.new("UICorner",_ind).CornerRadius=UDim.new(1,0)
+
+local _dc=Instance.new("ScrollingFrame")
+_dc.Size=UDim2.new(1,-20,1,-46)
+_dc.Position=UDim2.new(0,10,0,42)
+_dc.BackgroundTransparency=1
+_dc.BorderSizePixel=0
+_dc.ScrollBarThickness=2
+_dc.ScrollBarImageColor3=_C.br
+_dc.CanvasSize=UDim2.new(0,0,0,160)
+_dc.Visible=true
+_dc.Parent=_lpnl
+
+local _dl=Instance.new("UIListLayout")
+_dl.Padding=UDim.new(0,8)
+_dl.SortOrder=Enum.SortOrder.LayoutOrder
+_dl.Parent=_dc
+
+local _lc=Instance.new("Frame")
+_lc.Size=UDim2.new(1,-24,1,-48)
+_lc.Position=UDim2.new(0,12,0,42)
+_lc.BackgroundTransparency=1
+_lc.Visible=false
+_lc.Parent=_lpnl
+
+local _ll=Instance.new("TextLabel")
+_ll.Size=UDim2.new(1,0,1,-36)
+_ll.BackgroundTransparency=1
+_ll.Text=_b({91,43,93,32,85,112,100,97,116,101,32,118,58,66,101,116,97,32,112,117,98,108,105,99,97,100,97,10,91,43,93,32,66,97,114,114,97,32,115,117,112,101,114,105,111,114,32,102,105,106,97,32,110,101,103,114,97,32,121,32,114,111,106,111,32,111,115,99,117,114,111,10,91,43,93,32,76,101,116,114,97,115,32,101,110,32,110,101,103,114,111,32,110,111,114,109,97,108,32,121,32,97,110,105,109,97,99,105,111,110,101,115,10,91,43,93,32,67,111,110,116,97,100,111,114,32,100,101,32,106,117,103,97,100,111,114,101,115,32,121,32,112,101,115,116,97,241,97,32,69,115,116,97,100,111,10,91,43,93,32,218,110,105,99,111,32,100,101,118,101,108,111,112,101,114,58,32,72,101,97,118,101,110})
+_ll.TextColor3=_C.bt
+_ll.Font=Enum.Font.GothamBold
+_ll.TextSize=11
+_ll.TextXAlignment=Enum.TextXAlignment.Left
+_ll.TextYAlignment=Enum.TextYAlignment.Top
+_ll.LineHeight=1.45
+_ll.Parent=_lc
+
+local _rb=Instance.new("TextButton")
+_rb.Size=UDim2.new(1,0,0,30)
+_rb.Position=UDim2.new(0,0,1,-30)
+_rb.BackgroundColor3=_C.cl
+_rb.Text=_b({226,150,182,32,32,82,69,80,79,82,84,65,82,32,66,85,71,32,69,78,32,68,73,83,67,79,82,68})
+_rb.TextColor3=_C.bt
+_rb.Font=Enum.Font.GothamBlack
+_rb.TextSize=10
+_rb.Parent=_lc
+_bdr(_rb,1.5,8)
+
+_rb.MouseButton1Click:Connect(function()
+	if setclipboard then setclipboard(_S.dc) end
+	_toast(_b({76,105,110,107,32,99,111,112,105,97,100,111,32,112,97,114,97,32,114,101,112,111,114,116,97,114,32,101,110,32,68,105,115,99,111,114,100}))
+end)
+
+local _ic=Instance.new("Frame")
+_ic.Size=UDim2.new(1,-24,1,-48)
+_ic.Position=UDim2.new(0,12,0,42)
+_ic.BackgroundTransparency=1
+_ic.Visible=false
+_ic.Parent=_lpnl
+
+local _icd=Instance.new("Frame")
+_icd.Size=UDim2.new(1,0,0,140)
+_icd.BackgroundColor3=_C.cl
+_icd.BorderSizePixel=0
+_icd.Parent=_ic
+_bdr(_icd,1.5,10)
+
+local _itl=Instance.new("TextLabel")
+_itl.Size=UDim2.new(1,-16,1,-12)
+_itl.Position=UDim2.new(0,8,0,6)
+_itl.BackgroundTransparency=1
+_itl.Text=""
+_itl.TextColor3=_C.bt
+_itl.Font=Enum.Font.GothamBold
+_itl.TextSize=10.5
+_itl.TextXAlignment=Enum.TextXAlignment.Left
+_itl.TextYAlignment=Enum.TextYAlignment.Top
+_itl.LineHeight=1.45
+_itl.Parent=_icd
+
+local _cpb=Instance.new("TextButton")
+_cpb.Size=UDim2.new(0.48,-3,0,30)
+_cpb.Position=UDim2.new(0,0,1,-30)
+_cpb.BackgroundColor3=_C.cl
+_cpb.Text=_b({67,79,80,73,65,82,32,80,76,65,67,69,32,73,68})
+_cpb.TextColor3=_C.bt
+_cpb.Font=Enum.Font.GothamBlack
+_cpb.TextSize=9.5
+_cpb.Parent=_ic
+_bdr(_cpb,1.4,8)
+
+local _rjb=Instance.new("TextButton")
+_rjb.Size=UDim2.new(0.52,-3,0,30)
+_rjb.Position=UDim2.new(0.48,3,1,-30)
+_rjb.BackgroundColor3=_C.cl
+_rjb.Text=_b({82,69,74,79,73,78,32,83,69,82,86,69,82})
+_rjb.TextColor3=_C.bt
+_rjb.Font=Enum.Font.GothamBlack
+_rjb.TextSize=9.5
+_rjb.Parent=_ic
+_bdr(_rjb,1.4,8)
+
+_cpb.MouseButton1Click:Connect(function()
+	if setclipboard then setclipboard(tostring(game.PlaceId)) end
+	_toast(_b({80,108,97,99,101,73,100,32,99,111,112,105,97,100,111,58,32})..tostring(game.PlaceId))
+end)
+_rjb.MouseButton1Click:Connect(function()
+	_toast(_b({82,101,99,111,110,101,99,116,97,110,100,111,32,97,108,32,115,101,114,118,105,100,111,114,46,46,46}))
+	pcall(function() _l5:TeleportToPlaceInstance(game.PlaceId,game.JobId,_lp) end)
+end)
+
+local function _refInfo()
+	local an,_,mt=_act()
+	_itl.Text=string.format(_b({74,85,69,71,79,58,32,37,115,10,80,76,65,67,69,32,73,68,58,32,37,115,10,68,69,84,69,67,67,73,211,78,32,65,85,84,79,58,32,37,115,10,83,67,82,73,80,84,32,65,67,84,73,86,79,58,32,37,115,10,74,79,66,32,73,68,58,32,37,115}),_gt~="" and _gt or _b({68,101,115,99,111,110,111,99,105,100,111}),tostring(game.PlaceId),mt and _b({67,79,73,78,67,73,68,69,78,67,73,65}) or _b({70,65,76,76,66,65,67,75,32,85,78,73,86,69,82,83,65,76}),an,tostring(game.JobId~="" and game.JobId or _b({83,116,117,100,105,111})))
+end
+_refInfo()
+
+local function _sw(k)
+	_dc.Visible=(k==1)
+	_lc.Visible=(k==2)
+	_ic.Visible=(k==3)
+	_t1b.Font=(k==1) and Enum.Font.GothamBlack or Enum.Font.GothamBold
+	_t2b.Font=(k==2) and Enum.Font.GothamBlack or Enum.Font.GothamBold
+	_t3b.Font=(k==3) and Enum.Font.GothamBlack or Enum.Font.GothamBold
+	if k==1 then
+		_l2:Create(_ind,TweenInfo.new(0.22,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{Position=UDim2.new(0,12,0,34),Size=UDim2.new(0,78,0,3)}):Play()
+	elseif k==2 then
+		_l2:Create(_ind,TweenInfo.new(0.22,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{Position=UDim2.new(0,106,0,34),Size=UDim2.new(0,110,0,3)}):Play()
+	else
+		_refInfo()
+		_l2:Create(_ind,TweenInfo.new(0.22,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{Position=UDim2.new(0,228,0,34),Size=UDim2.new(0,52,0,3)}):Play()
+	end
+end
+_t1b.MouseButton1Click:Connect(function() _sw(1) end)
+_t2b.MouseButton1Click:Connect(function() _sw(2) end)
+_t3b.MouseButton1Click:Connect(function() _sw(3) end)
+
+local function _card(nm,rl,tg,ini,ord)
+	local cd=Instance.new("Frame")
+	cd.LayoutOrder=ord
+	cd.Size=UDim2.new(1,-4,0,64)
+	cd.BackgroundColor3=_C.cl
+	cd.BorderSizePixel=0
+	cd.Parent=_dc
+	_bdr(cd,1.5,10)
+
+	local sc=Instance.new("UIScale")
+	sc.Scale=1
+	sc.Parent=cd
+
+	local av=Instance.new("Frame")
+	av.Size=UDim2.new(0,42,0,42)
+	av.Position=UDim2.new(0,11,0.5,-21)
+	av.BackgroundColor3=_C.pl
+	av.Parent=cd
+	_bdr(av,1.5,21)
+
+	local at=Instance.new("TextLabel")
+	at.Size=UDim2.new(1,0,1,0)
+	at.BackgroundTransparency=1
+	at.Text=ini
+	at.TextColor3=_C.bt
+	at.Font=Enum.Font.GothamBlack
+	at.TextSize=17
+	at.Parent=av
+
+	local nl=Instance.new("TextLabel")
+	nl.Size=UDim2.new(1,-130,0,20)
+	nl.Position=UDim2.new(0,62,0,11)
+	nl.BackgroundTransparency=1
+	nl.Text=nm
+	nl.TextColor3=_C.bt
+	nl.Font=Enum.Font.GothamBlack
+	nl.TextSize=14
+	nl.TextXAlignment=Enum.TextXAlignment.Left
+	nl.Parent=cd
+
+	local sp=Instance.new("TextLabel")
+	sp.Size=UDim2.new(0,54,0,18)
+	sp.Position=UDim2.new(1,-62,0,12)
+	sp.BackgroundColor3=_C.pl
+	sp.Text=tg
+	sp.TextColor3=_C.bt
+	sp.Font=Enum.Font.GothamBlack
+	sp.TextSize=8.5
+	sp.Parent=cd
+	_bdr(sp,1.2,6)
+
+	local rll=Instance.new("TextLabel")
+	rll.Size=UDim2.new(1,-72,0,16)
+	rll.Position=UDim2.new(0,62,0,33)
+	rll.BackgroundTransparency=1
+	rll.Text=rl
+	rll.TextColor3=_C.bt
+	rll.Font=Enum.Font.GothamBold
+	rll.TextSize=10
+	rll.TextXAlignment=Enum.TextXAlignment.Left
+	rll.Parent=cd
+
+	cd.InputBegan:Connect(function(inp)
+		if inp.UserInputType==Enum.UserInputType.MouseMovement then
+			_l2:Create(sc,TweenInfo.new(0.16,Enum.EasingStyle.Back,Enum.EasingDirection.Out),{Scale=1.02}):Play()
+			_l2:Create(cd,TweenInfo.new(0.16),{BackgroundColor3=_C.ch}):Play()
+		end
+	end)
+	cd.InputEnded:Connect(function(inp)
+		if inp.UserInputType==Enum.UserInputType.MouseMovement then
+			_l2:Create(sc,TweenInfo.new(0.16,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{Scale=1}):Play()
+			_l2:Create(cd,TweenInfo.new(0.16),{BackgroundColor3=_C.cl}):Play()
+		end
+	end)
+end
+_card(_S.t3,_S.t4,_S.t5,_S.t6,1)
+
+local _lh=Instance.new("TextLabel")
+_lh.Size=UDim2.new(0,195,0,16)
+_lh.Position=UDim2.new(0,348,0,70)
+_lh.BackgroundTransparency=1
+_lh.Text=_S.lm
+_lh.TextColor3=_C.bt
+_lh.Font=Enum.Font.GothamBlack
+_lh.TextSize=10
+_lh.TextXAlignment=Enum.TextXAlignment.Left
+_lh.ZIndex=2
+_lh.Parent=_mf
+
+local _gsl=Instance.new("TextLabel")
+_gsl.Size=UDim2.new(0,195,0,32)
+_gsl.Position=UDim2.new(0,348,0,148)
+_gsl.BackgroundTransparency=1
+_gsl.Text=""
+_gsl.TextColor3=_C.bt
+_gsl.Font=Enum.Font.GothamBold
+_gsl.TextSize=10
+_gsl.TextXAlignment=Enum.TextXAlignment.Left
+_gsl.TextYAlignment=Enum.TextYAlignment.Top
+_gsl.ZIndex=2
+_gsl.Parent=_mf
+
+local function _refSt()
+	local ln,_,mt=_act()
+	_gsl.Text=(_sm==1 and not mt) and _b({83,73,78,32,83,67,82,73,80,84,32,68,69,68,73,67,65,68,79,10,67,97,114,103,97,114,225,131,161,32,85,78,73,86,69,82,83,65,76}) or (ln.._b({32,76,73,83,84,79,10,65,108,32,112,117,108,115,97,114,32,76,97,117,110,99,104}))
+	_refInfo()
+end
+
+local _mr=Instance.new("Frame")
+_mr.Size=UDim2.new(0,195,0,28)
+_mr.Position=UDim2.new(0,348,0,184)
+_mr.BackgroundTransparency=1
+_mr.ZIndex=2
+_mr.Parent=_mf
+
+local _mbs={}
+local _ms={
+	{1,_b({65,85,84,79}),0,47},
+	{2,_b({77,77,50}),50,44},
+	{3,_b({70,73,83,67,72}),97,54},
+	{4,_b({85,78,73}),154,41}
+}
+
+local function _updM()
+	for k,b in pairs(_mbs) do
+		local act=(_sm==k)
+		b.BackgroundColor3=act and _C.ch or _C.pl
+		b.Font=act and Enum.Font.GothamBlack or Enum.Font.GothamBold
+		local st=b:FindFirstChildOfClass("UIStroke")
+		if st then st.Thickness=act and 2.2 or 1.3 end
+	end
+	_refSt()
+end
+
+for _,m in ipairs(_ms) do
+	local mb=Instance.new("TextButton")
+	mb.Size=UDim2.new(0,m[4],0,28)
+	mb.Position=UDim2.new(0,m[3],0,0)
+	mb.BackgroundColor3=_C.pl
+	mb.Text=m[2]
+	mb.TextColor3=_C.bt
+	mb.Font=Enum.Font.GothamBold
+	mb.TextSize=8.5
+	mb.Parent=_mr
+	_bdr(mb,1.3,8)
+	mb.MouseButton1Click:Connect(function()
+		_sm=m[1]
+		_updM()
+		_toast(_b({77,111,100,111,32,115,101,108,101,99,99,105,111,110,97,100,111,58,32})..m[2])
+	end)
+	_mbs[m[1]]=mb
+end
+_updM()
+
+local function _btn(txt,ic,bc,hc,yp,ht,sh,cb)
+	local b=Instance.new("TextButton")
+	b.Size=UDim2.new(0,195,0,ht)
+	b.Position=UDim2.new(0,348,0,yp)
+	b.BackgroundColor3=bc
+	b.BorderSizePixel=0
+	b.Text=""
+	b.AutoButtonColor=false
+	b.ZIndex=2
+	b.Parent=_mf
+
+	local sc=Instance.new("UIScale")
+	sc.Scale=1
+	sc.Parent=b
+
+	local _,_,gr=_bdr(b,1.8,12)
+	if sh then
+		task.spawn(function()
+			while _g.Parent do
+				gr.Offset=Vector2.new(-1,0)
+				local tw=_l2:Create(gr,TweenInfo.new(1.7,Enum.EasingStyle.Sine,Enum.EasingDirection.InOut),{Offset=Vector2.new(1,0)})
+				tw:Play()
+				tw.Completed:Wait()
+				task.wait(1.2)
+			end
+		end)
+	end
+
+	local ib=Instance.new("Frame")
+	ib.Size=UDim2.new(0,28,0,28)
+	ib.Position=UDim2.new(0,11,0.5,-14)
+	ib.BackgroundColor3=_C.pl
+	ib.BorderSizePixel=0
+	ib.ZIndex=3
+	ib.Parent=b
+	_bdr(ib,1.3,8)
+
+	local il=Instance.new("TextLabel")
+	il.Size=UDim2.new(1,0,1,0)
+	il.BackgroundTransparency=1
+	il.Text=ic
+	il.TextColor3=_C.bt
+	il.Font=Enum.Font.GothamBlack
+	il.TextSize=13
+	il.ZIndex=4
+	il.Parent=ib
+
+	local lb=Instance.new("TextLabel")
+	lb.Size=UDim2.new(1,-50,1,0)
+	lb.Position=UDim2.new(0,47,0,0)
+	lb.BackgroundTransparency=1
+	lb.Text=txt
+	lb.TextColor3=_C.bt
+	lb.Font=Enum.Font.GothamBlack
+	lb.TextSize=12
+	lb.TextXAlignment=Enum.TextXAlignment.Left
+	lb.ZIndex=3
+	lb.Parent=b
+
+	b.MouseEnter:Connect(function()
+		_l2:Create(sc,TweenInfo.new(0.16,Enum.EasingStyle.Back,Enum.EasingDirection.Out),{Scale=1.035}):Play()
+		_l2:Create(b,TweenInfo.new(0.16),{BackgroundColor3=hc}):Play()
+	end)
+	b.MouseLeave:Connect(function()
+		_l2:Create(sc,TweenInfo.new(0.16,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{Scale=1}):Play()
+		_l2:Create(b,TweenInfo.new(0.16),{BackgroundColor3=bc}):Play()
+	end)
+	b.MouseButton1Down:Connect(function()
+		_l2:Create(sc,TweenInfo.new(0.08),{Scale=0.96}):Play()
+	end)
+	b.MouseButton1Up:Connect(function()
+		_l2:Create(sc,TweenInfo.new(0.14,Enum.EasingStyle.Back,Enum.EasingDirection.Out),{Scale=1.035}):Play()
+	end)
+	b.MouseButton1Click:Connect(function() cb(lb,il) end)
+	return b
+end
+
+_btn(_S.t7,"\226\150\182",_C.cl,_C.ch,92,46,false,function(lb,il)
+	if setclipboard then setclipboard(_S.dc); lb.Text=_b({161,67,79,80,73,65,68,79,33}); il.Text="\226\156\147" else lb.Text=_b({112,106,82,117,86,102,107,74}) end
+	_toast(_b({68,105,115,99,111,114,100,32,99,111,112,105,97,100,111,58,32}).._S.dc)
+	task.wait(1.8)
+	lb.Text=_S.t7; il.Text="\226\150\182"
+end)
+
+_btn(_S.t8,"\226\150\182",_C.cl,_C.ch,318,56,true,function(lb,il)
+	if _ing then return end
+	lb.Text=_S.t9; il.Text="\226\143\179"
+	task.wait(0.5)
+	_close(function() _run() end)
+end)
+
+local _fl=Instance.new("TextLabel")
+_fl.Size=UDim2.new(1,0,0,16)
+_fl.Position=UDim2.new(0,0,1,-24)
+_fl.BackgroundTransparency=1
+_fl.Text=_S.ft
+_fl.TextColor3=_C.bt
+_fl.Font=Enum.Font.GothamBold
+_fl.TextSize=8
+_fl.ZIndex=2
+_fl.Parent=_mf
+end)()
