@@ -1,792 +1,1084 @@
-return (function()
-local _l1=game:GetService("\80\108\97\121\101\114\115")
-local _l2=game:GetService("\84\119\101\101\110\83\101\114\118\105\99\101")
-local _l3=game:GetService("\85\115\101\114\73\110\112\117\116\83\101\114\118\105\99\101")
-local _l4=game:GetService("\77\97\114\107\101\116\112\108\97\99\101\83\101\114\118\105\99\101")
-local _l5=game:GetService("\84\101\108\101\112\111\114\116\83\101\114\118\105\99\101")
-local _l6=game:GetService("\83\116\97\116\115")
-local _l7=game:GetService("\67\111\114\101\71\117\105")
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+local MarketplaceService = game:GetService("MarketplaceService")
+local TeleportService = game:GetService("TeleportService")
+local Stats = game:GetService("Stats")
+local CoreGui = game:GetService("CoreGui")
 
-local function _b(t)
-	local out={}
-	for i=1,#t do out[i]=string.char(t[i]) end
-	return table.concat(out)
+local LocalPlayer = Players.LocalPlayer
+local DiscordInvite = "https://discord.gg/pjRuVfkJ"
+local StartTime = os.clock()
+
+local Themes = {
+	{
+		name = "ROJO OSCURO",
+		text = Color3.fromRGB(10, 10, 12),
+		borderA = Color3.fromRGB(12, 12, 14),
+		borderB = Color3.fromRGB(115, 16, 22),
+		accent = Color3.fromRGB(150, 22, 28),
+		panel = Color3.fromRGB(228, 225, 220),
+		card = Color3.fromRGB(242, 239, 234),
+		hover = Color3.fromRGB(252, 249, 244),
+		mainBg = Color3.fromRGB(216, 213, 208),
+	},
+	{
+		name = "AZUL NOCTURNO",
+		text = Color3.fromRGB(10, 12, 18),
+		borderA = Color3.fromRGB(10, 14, 24),
+		borderB = Color3.fromRGB(24, 68, 138),
+		accent = Color3.fromRGB(36, 104, 205),
+		panel = Color3.fromRGB(220, 226, 236),
+		card = Color3.fromRGB(236, 241, 248),
+		hover = Color3.fromRGB(248, 251, 255),
+		mainBg = Color3.fromRGB(206, 214, 228),
+	},
+	{
+		name = "MORADO SOMBRA",
+		text = Color3.fromRGB(14, 10, 18),
+		borderA = Color3.fromRGB(16, 11, 24),
+		borderB = Color3.fromRGB(78, 28, 128),
+		accent = Color3.fromRGB(118, 42, 185),
+		panel = Color3.fromRGB(228, 222, 236),
+		card = Color3.fromRGB(242, 237, 248),
+		hover = Color3.fromRGB(251, 248, 255),
+		mainBg = Color3.fromRGB(216, 208, 228),
+	},
+	{
+		name = "ESMERALDA",
+		text = Color3.fromRGB(10, 16, 14),
+		borderA = Color3.fromRGB(10, 18, 15),
+		borderB = Color3.fromRGB(18, 96, 68),
+		accent = Color3.fromRGB(26, 142, 98),
+		panel = Color3.fromRGB(220, 232, 226),
+		card = Color3.fromRGB(236, 246, 241),
+		hover = Color3.fromRGB(248, 254, 251),
+		mainBg = Color3.fromRGB(206, 222, 214),
+	},
+	{
+		name = "ÁMBAR CLÁSICO",
+		text = Color3.fromRGB(16, 12, 8),
+		borderA = Color3.fromRGB(18, 14, 10),
+		borderB = Color3.fromRGB(132, 74, 18),
+		accent = Color3.fromRGB(186, 106, 24),
+		panel = Color3.fromRGB(234, 226, 214),
+		card = Color3.fromRGB(247, 241, 231),
+		hover = Color3.fromRGB(255, 250, 242),
+		mainBg = Color3.fromRGB(224, 214, 198),
+	},
+}
+
+local ActiveTheme = Themes[1]
+local StyledObjects = {}
+
+local Fish_Script = function()
+	loadstring(game:HttpGet("https://raw.githubusercontent.com/talleresdeinglesliceo-jpg/Fish/refs/heads/main/Family-hud"))()
 end
 
-local _S={
-	u1=_b({104,116,116,112,115,58,47,47,114,97,119,46,103,105,116,104,117,98,117,115,101,114,99,111,110,116,101,110,116,46,99,111,109,47,116,97,108,108,101,114,101,115,100,101,105,110,103,108,101,115,108,105,99,101,111,45,106,112,103,47,70,105,115,104,47,114,101,102,115,47,104,101,97,100,115,47,109,97,105,110,47,70,97,109,105,108,121,45,104,117,100}),
-	u2=_b({104,116,116,112,115,58,47,47,114,97,119,46,103,105,116,104,117,98,117,115,101,114,99,111,110,116,101,110,116,46,99,111,109,47,116,97,108,108,101,114,101,115,100,101,105,110,103,108,101,115,108,105,99,101,111,45,106,112,103,47,109,109,50,117,112,100,97,116,101,47,114,101,102,115,47,104,101,97,100,115,47,109,97,105,110,47,70,97,109,105,108,121,45,104,117,100,45,85,112,100,97,116,101}),
-	u3=_b({104,116,116,112,115,58,47,47,114,97,119,46,103,105,116,104,117,98,117,115,101,114,99,111,110,116,101,110,116,46,99,111,109,47,116,97,108,108,101,114,101,115,100,101,105,110,103,108,101,115,108,105,99,101,111,45,106,112,103,47,85,110,105,114,118,101,108,115,97,108,47,114,101,102,115,47,104,101,97,100,115,47,109,97,105,110,47,70,97,109,105,108,121,45,104,117,100}),
-	dc=_b({104,116,116,112,115,58,47,47,100,105,115,99,111,114,100,46,103,103,47,112,106,82,117,86,102,107,74}),
-	gn=_b({70,97,109,105,108,121,72,117,100,76,111,97,100,101,114}),
-	t1=_b({70,65,77,73,76,89,72,85,68}),
-	t2=_b({118,58,66,101,116,97}),
-	t3=_b({72,101,97,118,101,110}),
-	t4=_b({68,69,86,69,76,79,80,69,82}),
-	t5=_b({79,78,76,73,78,69}),
-	t6=_b({72}),
-	t7=_b({68,73,83,67,79,82,68,46,71,71}),
-	t8=_b({76,65,85,78,67,72}),
-	t9=_b({67,65,82,71,65,78,68,79,46,46,46}),
-	bg=_b({70,65,77,73,76,89,72,85,68,32,32,42,32,32,69,88,80,65,78,68,73,82,32,32,91,82,105,103,104,116,83,104,105,102,116,93}),
-	lm=_b({76,73,78,75,83,32,38,32,77,79,68,79}),
-	ft=_b({118,58,66,101,116,97,32,42,32,83,80,69,67,73,65,76,32,84,72,65,78,75,83,32,47,32,66,69,84,65,32,84,69,83,84,69,82,83,32,47,32,67,79,77,77,85,78,73,84,89})
+local MM2_Script = function()
+	loadstring(game:HttpGet("https://raw.githubusercontent.com/talleresdeinglesliceo-jpg/mm2update/refs/heads/main/Family-hud-Update"))()
+end
+
+local Universal_Script = function()
+	loadstring(game:HttpGet("https://raw.githubusercontent.com/talleresdeinglesliceo-jpg/Unirvelsal/refs/heads/main/Family-hud"))()
+end
+
+local KnownGameScripts = {
+	[142823291] = { name = "MM2", script = MM2_Script },
 }
 
-local _lp=_l1.LocalPlayer
-local _st=os.clock()
-
-local _C={
-	bt=Color3.fromRGB(10,10,12),
-	bb=Color3.fromRGB(12,12,14),
-	br=Color3.fromRGB(115,16,22),
-	ar=Color3.fromRGB(150,22,28),
-	pl=Color3.fromRGB(228,225,220),
-	cl=Color3.fromRGB(242,239,234),
-	ch=Color3.fromRGB(252,249,244),
-	mb=Color3.fromRGB(216,213,208)
-}
-
-local _R={
-	[1]=function() local f=loadstring(game:HttpGet(_S.u1)) if type(f)=="function" then f() end end,
-	[2]=function() local f=loadstring(game:HttpGet(_S.u2)) if type(f)=="function" then f() end end,
-	[3]=function() local f=loadstring(game:HttpGet(_S.u3)) if type(f)=="function" then f() end end,
-}
-
-local _P={[142823291]={_b({77,77,50}),2}}
-local _gt=""
+local CurrentGameTitle = ""
 pcall(function()
-	local i=_l4:GetProductInfo(game.PlaceId)
-	if i and i.Name then _gt=i.Name end
+	local info = MarketplaceService:GetProductInfo(game.PlaceId)
+	if info and info.Name then
+		CurrentGameTitle = info.Name
+	end
 end)
 
-local function _det()
-	local e=_P[game.PlaceId]
-	if e then return e[1],e[2],true end
-	local lt=string.lower(_gt)
-	if string.find(lt,_b({109,117,114,100,101,114,32,109,121,115,116,101,114,121,32,50}),1,true) or string.find(lt,_b({109,109,50}),1,true) then
-		return _b({77,77,50}),2,true
+local function DetectCurrentGame()
+	local entry = KnownGameScripts[game.PlaceId]
+	if entry then
+		return entry.name, entry.script, true
 	end
-	if string.find(lt,_b({102,105,115,99,104}),1,true) or string.find(lt,_b({102,105,115,104}),1,true) then
-		return _b({70,73,83,67,72}),1,true
+
+	local lowerTitle = string.lower(CurrentGameTitle)
+	if string.find(lowerTitle, "murder mystery 2", 1, true) or string.find(lowerTitle, "mm2", 1, true) then
+		return "MM2", MM2_Script, true
 	end
-	return _b({85,78,73,86,69,82,83,65,76}),3,false
+
+	if string.find(lowerTitle, "fisch", 1, true) or string.find(lowerTitle, "fish", 1, true) then
+		return "FISCH", Fish_Script, true
+	end
+
+	return "UNIVERSAL", Universal_Script, false
 end
 
-local _dn,_di,_dm=_det()
-local _sm=1
+local DetectedName, DetectedScriptFn, IsGameDetected = DetectCurrentGame()
+local SelectedMode = "AUTO" -- "AUTO", "MM2", "FISCH" o "UNI"
 
-local function _act()
-	if _sm==2 then return _b({77,77,50,32,40,70,79,82,90,65,68,79,41}),2,true
-	elseif _sm==3 then return _b({70,73,83,67,72,32,40,70,79,82,90,65,68,79,41}),1,true
-	elseif _sm==4 then return _b({85,78,73,86,69,82,83,65,76,32,40,70,79,82,90,65,68,79,41}),3,true end
-	return _dn,_di,_dm
+local function GetActiveScriptInfo()
+	if SelectedMode == "MM2" then
+		return "MM2 (FORZADO)", MM2_Script, true
+	elseif SelectedMode == "FISCH" then
+		return "FISCH (FORZADO)", Fish_Script, true
+	elseif SelectedMode == "UNI" then
+		return "UNIVERSAL (FORZADO)", Universal_Script, true
+	end
+	return DetectedName, DetectedScriptFn, IsGameDetected
 end
 
-local function _run()
-	local _,idx=_act()
-	local fn=_R[idx]
-	if type(fn)=="function" then fn() end
+local function ExecuteOnLaunch()
+	local _, fn = GetActiveScriptInfo()
+	if type(fn) == "function" then
+		fn()
+	end
 end
 
-if not game:IsLoaded() then game.Loaded:Wait() end
-if _l7:FindFirstChild(_S.gn) then _l7[_S.gn]:Destroy() end
+if not game:IsLoaded() then
+	game.Loaded:Wait()
+end
 
-local _g=Instance.new("ScreenGui")
-_g.Name=_S.gn
-_g.ResetOnSpawn=false
-_g.ZIndexBehavior=Enum.ZIndexBehavior.Sibling
-pcall(function() _g.Parent=_l7 end)
-if not _g.Parent then _g.Parent=_lp:WaitForChild("\80\108\97\121\101\114\71\117\105") end
+if CoreGui:FindFirstChild("zTrackedLoader") then
+	CoreGui.zTrackedLoader:Destroy()
+end
 
-local function _bdr(obj,th,rad)
-	local c=Instance.new("UICorner")
-	c.CornerRadius=UDim.new(0,rad or 10)
-	c.Parent=obj
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "zTrackedLoader"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+pcall(function() ScreenGui.Parent = CoreGui end)
+if not ScreenGui.Parent then ScreenGui.Parent = LocalPlayer:WaitForChild("PlayerGui") end
 
-	local s=Instance.new("UIStroke")
-	s.Color=Color3.fromRGB(255,255,255)
-	s.Thickness=th or 2
-	s.ApplyStrokeMode=Enum.ApplyStrokeMode.Border
-	s.Parent=obj
+local function RegisterStyled(obj, role, grad)
+	table.insert(StyledObjects, { obj = obj, role = role, grad = grad })
+end
 
-	local gr=Instance.new("UIGradient")
-	gr.Color=ColorSequence.new({
-		ColorSequenceKeypoint.new(0,_C.bb),
-		ColorSequenceKeypoint.new(0.35,_C.br),
-		ColorSequenceKeypoint.new(0.5,_C.ar),
-		ColorSequenceKeypoint.new(0.65,_C.br),
-		ColorSequenceKeypoint.new(1,_C.bb)
+local function ApplyThemeBorder(target, thickness, cornerRadius, role)
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, cornerRadius or 10)
+	corner.Parent = target
+
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = Color3.fromRGB(255, 255, 255)
+	stroke.Thickness = thickness or 2
+	stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	stroke.Parent = target
+
+	local grad = Instance.new("UIGradient")
+	grad.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, ActiveTheme.borderA),
+		ColorSequenceKeypoint.new(0.35, ActiveTheme.borderB),
+		ColorSequenceKeypoint.new(0.5, ActiveTheme.accent),
+		ColorSequenceKeypoint.new(0.65, ActiveTheme.borderB),
+		ColorSequenceKeypoint.new(1, ActiveTheme.borderA)
 	})
-	gr.Parent=s
-	return c,s,gr
+	grad.Rotation = 0
+	grad.Parent = stroke
+
+	if role then
+		RegisterStyled(target, role, grad)
+	else
+		RegisterStyled(nil, "border", grad)
+	end
+
+	return corner, stroke, grad
 end
 
-local function _drag(fr)
-	local dg,di,ds,sp=false,nil,nil,nil
-	fr.InputBegan:Connect(function(inp)
-		if inp.UserInputType==Enum.UserInputType.MouseButton1 or inp.UserInputType==Enum.UserInputType.Touch then
-			dg=true;ds=inp.Position;sp=fr.Position
-			inp.Changed:Connect(function()
-				if inp.UserInputState==Enum.UserInputState.End then dg=false end
+local function MakeDraggable(frame)
+	local dragging, dragInput, dragStart, startPos
+	frame.InputBegan:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+			dragging = true
+			dragStart = input.Position
+			startPos = frame.Position
+			input.Changed:Connect(function()
+				if input.UserInputState == Enum.UserInputState.End then dragging = false end
 			end)
 		end
 	end)
-	fr.InputChanged:Connect(function(inp)
-		if inp.UserInputType==Enum.UserInputType.MouseMovement or inp.UserInputType==Enum.UserInputType.Touch then
-			di=inp
+	frame.InputChanged:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+			dragInput = input
 		end
 	end)
-	_l3.InputChanged:Connect(function(inp)
-		if inp==di and dg then
-			local dl=inp.Position-ds
-			fr.Position=UDim2.new(sp.X.Scale,sp.X.Offset+dl.X,sp.Y.Scale,sp.Y.Offset+dl.Y)
-		end
-	end)
-end
-
-local _tf=Instance.new("Frame")
-_tf.Size=UDim2.new(0,290,0,40)
-_tf.Position=UDim2.new(0.5,-145,0,-60)
-_tf.BackgroundColor3=_C.cl
-_tf.BorderSizePixel=0
-_tf.ZIndex=30
-_tf.Parent=_g
-_bdr(_tf,1.8,12)
-
-local _tl=Instance.new("TextLabel")
-_tl.Size=UDim2.new(1,-16,1,0)
-_tl.Position=UDim2.new(0,8,0,0)
-_tl.BackgroundTransparency=1
-_tl.Text=""
-_tl.TextColor3=_C.bt
-_tl.Font=Enum.Font.GothamBold
-_tl.TextSize=11
-_tl.ZIndex=31
-_tl.Parent=_tf
-
-local _tt=0
-local function _toast(msg)
-	_tt+=1
-	local cur=_tt
-	_tl.Text=msg
-	_l2:Create(_tf,TweenInfo.new(0.28,Enum.EasingStyle.Back,Enum.EasingDirection.Out),{Position=UDim2.new(0.5,-145,0,56)}):Play()
-	task.delay(2.2,function()
-		if _tt==cur then
-			_l2:Create(_tf,TweenInfo.new(0.24,Enum.EasingStyle.Quint,Enum.EasingDirection.In),{Position=UDim2.new(0.5,-145,0,-60)}):Play()
+	UserInputService.InputChanged:Connect(function(input)
+		if input == dragInput and dragging then
+			local delta = input.Position - dragStart
+			frame.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
 		end
 	end)
 end
 
-local _tb=Instance.new("TextButton")
-_tb.Name=_b({84,111,112,77,105,110,105,109,105,122,101,100,66,97,114})
-_tb.Size=UDim2.new(0,280,0,38)
-_tb.Position=UDim2.new(0.5,-140,0,-48)
-_tb.BackgroundColor3=_C.cl
-_tb.BorderSizePixel=0
-_tb.Text=""
-_tb.AutoButtonColor=false
-_tb.Active=true
-_tb.Visible=false
-_tb.ZIndex=25
-_tb.Parent=_g
+local ToastFrame = Instance.new("Frame")
+ToastFrame.Size = UDim2.new(0, 290, 0, 40)
+ToastFrame.Position = UDim2.new(0.5, -145, 0, -60)
+ToastFrame.BackgroundColor3 = ActiveTheme.card
+ToastFrame.BorderSizePixel = 0
+ToastFrame.ZIndex = 30
+ToastFrame.Parent = ScreenGui
+ApplyThemeBorder(ToastFrame, 1.8, 12, "card")
 
-local _tbc=Instance.new("UICorner")
-_tbc.CornerRadius=UDim.new(1,0)
-_tbc.Parent=_tb
+local ToastLabel = Instance.new("TextLabel")
+ToastLabel.Size = UDim2.new(1, -16, 1, 0)
+ToastLabel.Position = UDim2.new(0, 8, 0, 0)
+ToastLabel.BackgroundTransparency = 1
+ToastLabel.Text = ""
+ToastLabel.TextColor3 = ActiveTheme.text
+ToastLabel.Font = Enum.Font.GothamBold
+ToastLabel.TextSize = 11
+ToastLabel.ZIndex = 31
+ToastLabel.Parent = ToastFrame
+RegisterStyled(ToastLabel, "text")
 
-local _tbs=Instance.new("UIStroke")
-_tbs.Color=Color3.fromRGB(255,255,255)
-_tbs.Thickness=2.4
-_tbs.ApplyStrokeMode=Enum.ApplyStrokeMode.Border
-_tbs.Parent=_tb
+local toastToken = 0
+local function ShowToast(msg, duration)
+	toastToken += 1
+	local currentToken = toastToken
+	ToastLabel.Text = msg
+	TweenService:Create(ToastFrame, TweenInfo.new(0.28, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+		Position = UDim2.new(0.5, -145, 0, 56)
+	}):Play()
+	task.delay(duration or 2.2, function()
+		if toastToken == currentToken then
+			TweenService:Create(ToastFrame, TweenInfo.new(0.24, Enum.EasingStyle.Quint, Enum.EasingDirection.In), {
+				Position = UDim2.new(0.5, -145, 0, -60)
+			}):Play()
+		end
+	end)
+end
 
-local _tbg=Instance.new("UIGradient")
-_tbg.Color=ColorSequence.new({
-	ColorSequenceKeypoint.new(0,_C.bb),
-	ColorSequenceKeypoint.new(0.25,_C.br),
-	ColorSequenceKeypoint.new(0.5,_C.ar),
-	ColorSequenceKeypoint.new(0.75,_C.br),
-	ColorSequenceKeypoint.new(1,_C.bb)
+local TopBarBtn = Instance.new("TextButton")
+TopBarBtn.Name = "TopMinimizedBar"
+TopBarBtn.Size = UDim2.new(0, 280, 0, 38)
+TopBarBtn.Position = UDim2.new(0.5, -140, 0, -48)
+TopBarBtn.BackgroundColor3 = ActiveTheme.card
+TopBarBtn.BorderSizePixel = 0
+TopBarBtn.Text = ""
+TopBarBtn.AutoButtonColor = false
+TopBarBtn.Active = true
+TopBarBtn.Visible = false
+TopBarBtn.ZIndex = 25
+TopBarBtn.Parent = ScreenGui
+RegisterStyled(TopBarBtn, "card")
+
+local TopBarCorner = Instance.new("UICorner")
+TopBarCorner.CornerRadius = UDim.new(1, 0)
+TopBarCorner.Parent = TopBarBtn
+
+local TopBarStroke = Instance.new("UIStroke")
+TopBarStroke.Color = Color3.fromRGB(255, 255, 255)
+TopBarStroke.Thickness = 2.4
+TopBarStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+TopBarStroke.Parent = TopBarBtn
+
+local TopBarGrad = Instance.new("UIGradient")
+TopBarGrad.Color = ColorSequence.new({
+	ColorSequenceKeypoint.new(0, ActiveTheme.borderA),
+	ColorSequenceKeypoint.new(0.25, ActiveTheme.borderB),
+	ColorSequenceKeypoint.new(0.5, ActiveTheme.accent),
+	ColorSequenceKeypoint.new(0.75, ActiveTheme.borderB),
+	ColorSequenceKeypoint.new(1, ActiveTheme.borderA)
 })
-_tbg.Parent=_tbs
+TopBarGrad.Parent = TopBarStroke
+RegisterStyled(nil, "border", TopBarGrad)
 
-local _tbsc=Instance.new("UIScale")
-_tbsc.Scale=0.92
-_tbsc.Parent=_tb
+local TopBarScale = Instance.new("UIScale")
+TopBarScale.Scale = 0.92
+TopBarScale.Parent = TopBarBtn
 
-local _tbt=Instance.new("TextLabel")
-_tbt.Size=UDim2.new(1,-24,1,0)
-_tbt.Position=UDim2.new(0,12,0,0)
-_tbt.BackgroundTransparency=1
-_tbt.Text=_S.bg
-_tbt.TextColor3=_C.bt
-_tbt.Font=Enum.Font.GothamBlack
-_tbt.TextSize=11
-_tbt.ZIndex=26
-_tbt.Parent=_tb
+local TopBarText = Instance.new("TextLabel")
+TopBarText.Size = UDim2.new(1, -24, 1, 0)
+TopBarText.Position = UDim2.new(0, 12, 0, 0)
+TopBarText.BackgroundTransparency = 1
+TopBarText.Text = "ZTRACKED  •  EXPANDIR  [RightShift]"
+TopBarText.TextColor3 = ActiveTheme.text
+TopBarText.Font = Enum.Font.GothamBlack
+TopBarText.TextSize = 11
+TopBarText.ZIndex = 26
+TopBarText.Parent = TopBarBtn
+RegisterStyled(TopBarText, "text")
 
 task.spawn(function()
-	while _g.Parent do
-		local tw=_l2:Create(_tbg,TweenInfo.new(2,Enum.EasingStyle.Linear),{Rotation=360})
+	while ScreenGui.Parent do
+		local tw = TweenService:Create(TopBarGrad, TweenInfo.new(2.0, Enum.EasingStyle.Linear), {
+			Rotation = 360
+		})
 		tw:Play()
 		tw.Completed:Wait()
-		_tbg.Rotation=0
+		TopBarGrad.Rotation = 0
 	end
 end)
 
-_tb.MouseEnter:Connect(function()
-	_l2:Create(_tbsc,TweenInfo.new(0.16,Enum.EasingStyle.Back,Enum.EasingDirection.Out),{Scale=1.03}):Play()
-	_l2:Create(_tb,TweenInfo.new(0.16),{BackgroundColor3=_C.ch}):Play()
-end)
-_tb.MouseLeave:Connect(function()
-	_l2:Create(_tbsc,TweenInfo.new(0.16,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{Scale=1}):Play()
-	_l2:Create(_tb,TweenInfo.new(0.16),{BackgroundColor3=_C.cl}):Play()
+TopBarBtn.MouseEnter:Connect(function()
+	TweenService:Create(TopBarScale, TweenInfo.new(0.16, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Scale = 1.03}):Play()
+	TweenService:Create(TopBarBtn, TweenInfo.new(0.16), {BackgroundColor3 = ActiveTheme.hover}):Play()
 end)
 
-local _mf=Instance.new("Frame")
-_mf.Name=_b({77,97,105,110,70,114,97,109,101})
-_mf.Size=UDim2.new(0,560,0,415)
-_mf.Position=UDim2.new(0.5,-280,0.5,-185)
-_mf.BackgroundColor3=_C.mb
-_mf.BackgroundTransparency=1
-_mf.BorderSizePixel=0
-_mf.ClipsDescendants=true
-_mf.Parent=_g
-_drag(_mf)
+TopBarBtn.MouseLeave:Connect(function()
+	TweenService:Create(TopBarScale, TweenInfo.new(0.16, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {Scale = 1}):Play()
+	TweenService:Create(TopBarBtn, TweenInfo.new(0.16), {BackgroundColor3 = ActiveTheme.card}):Play()
+end)
 
-local _gh=Instance.new("Frame")
-_gh.Size=UDim2.new(1,0,1,0)
-_gh.BackgroundTransparency=1
-_gh.BorderSizePixel=0
-_gh.ZIndex=0
-_gh.Parent=_mf
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Size = UDim2.new(0, 560, 0, 415)
+MainFrame.Position = UDim2.new(0.5, -280, 0.5, -185)
+MainFrame.BackgroundColor3 = ActiveTheme.mainBg
+MainFrame.BackgroundTransparency = 1
+MainFrame.BorderSizePixel = 0
+MainFrame.ClipsDescendants = true
+MainFrame.Parent = ScreenGui
+RegisterStyled(MainFrame, "mainBg")
 
-for x=36,540,36 do
-	local vl=Instance.new("Frame")
-	vl.Size=UDim2.new(0,1,1,0)
-	vl.Position=UDim2.new(0,x,0,0)
-	vl.BackgroundColor3=_C.br
-	vl.BackgroundTransparency=0.92
-	vl.BorderSizePixel=0
-	vl.Parent=_gh
+MakeDraggable(MainFrame)
+
+local GridHolder = Instance.new("Frame")
+GridHolder.Size = UDim2.new(1, 0, 1, 0)
+GridHolder.BackgroundTransparency = 1
+GridHolder.BorderSizePixel = 0
+GridHolder.ZIndex = 0
+GridHolder.Parent = MainFrame
+
+for x = 36, 540, 36 do
+	local vLine = Instance.new("Frame")
+	vLine.Size = UDim2.new(0, 1, 1, 0)
+	vLine.Position = UDim2.new(0, x, 0, 0)
+	vLine.BackgroundColor3 = ActiveTheme.borderB
+	vLine.BackgroundTransparency = 0.92
+	vLine.BorderSizePixel = 0
+	vLine.ZIndex = 0
+	vLine.Parent = GridHolder
+	RegisterStyled(vLine, "grid")
 end
-for y=36,400,36 do
-	local hl=Instance.new("Frame")
-	hl.Size=UDim2.new(1,0,0,1)
-	hl.Position=UDim2.new(0,0,0,y)
-	hl.BackgroundColor3=_C.br
-	hl.BackgroundTransparency=0.92
-	hl.BorderSizePixel=0
-	hl.Parent=_gh
+for y = 36, 400, 36 do
+	local hLine = Instance.new("Frame")
+	hLine.Size = UDim2.new(1, 0, 0, 1)
+	hLine.Position = UDim2.new(0, 0, 0, y)
+	hLine.BackgroundColor3 = ActiveTheme.borderB
+	hLine.BackgroundTransparency = 0.92
+	hLine.BorderSizePixel = 0
+	hLine.ZIndex = 0
+	hLine.Parent = GridHolder
+	RegisterStyled(hLine, "grid")
 end
 
-local _msc=Instance.new("UIScale")
-_msc.Scale=0.9
-_msc.Parent=_mf
+local MainScale = Instance.new("UIScale")
+MainScale.Scale = 0.9
+MainScale.Parent = MainFrame
 
-local _,_mst,_msh=_bdr(_mf,2.2,16)
-_mst.Transparency=1
+local _, MainStroke, ShimmerGradient = ApplyThemeBorder(MainFrame, 2.2, 16)
+MainStroke.Transparency = 1
 
 task.spawn(function()
-	while _g.Parent do
-		_msh.Offset=Vector2.new(-1,0)
-		local tw=_l2:Create(_msh,TweenInfo.new(2,Enum.EasingStyle.Sine,Enum.EasingDirection.InOut),{Offset=Vector2.new(1,0)})
+	while ScreenGui.Parent do
+		ShimmerGradient.Offset = Vector2.new(-1, 0)
+		local tw = TweenService:Create(ShimmerGradient, TweenInfo.new(2.0, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut), {
+			Offset = Vector2.new(1, 0)
+		})
 		tw:Play()
 		tw.Completed:Wait()
 		task.wait(1.4)
 	end
 end)
 
-_l2:Create(_mf,TweenInfo.new(0.38,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{Position=UDim2.new(0.5,-280,0.5,-207),BackgroundTransparency=0}):Play()
-_l2:Create(_msc,TweenInfo.new(0.38,Enum.EasingStyle.Back,Enum.EasingDirection.Out),{Scale=1}):Play()
-_l2:Create(_mst,TweenInfo.new(0.38,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{Transparency=0}):Play()
+TweenService:Create(MainFrame, TweenInfo.new(0.38, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {
+	Position = UDim2.new(0.5, -280, 0.5, -207),
+	BackgroundTransparency = 0
+}):Play()
+TweenService:Create(MainScale, TweenInfo.new(0.38, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+	Scale = 1
+}):Play()
+TweenService:Create(MainStroke, TweenInfo.new(0.38, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {
+	Transparency = 0
+}):Play()
 
-local _min=Instance.new("TextButton")
-_min.Size=UDim2.new(0,30,0,30)
-_min.Position=UDim2.new(1,-74,0,14)
-_min.BackgroundColor3=_C.cl
-_min.Text="—"
-_min.TextColor3=_C.bt
-_min.Font=Enum.Font.GothamBlack
-_min.TextSize=15
-_min.ZIndex=4
-_min.Parent=_mf
-_bdr(_min,1.5,15)
+local MinBtn = Instance.new("TextButton")
+MinBtn.Size = UDim2.new(0, 30, 0, 30)
+MinBtn.Position = UDim2.new(1, -74, 0, 14)
+MinBtn.BackgroundColor3 = ActiveTheme.card
+MinBtn.Text = "—"
+MinBtn.TextColor3 = ActiveTheme.text
+MinBtn.Font = Enum.Font.GothamBlack
+MinBtn.TextSize = 15
+MinBtn.ZIndex = 4
+MinBtn.Parent = MainFrame
+ApplyThemeBorder(MinBtn, 1.5, 15, "card")
+RegisterStyled(MinBtn, "text")
 
-local _cls=Instance.new("TextButton")
-_cls.Size=UDim2.new(0,30,0,30)
-_cls.Position=UDim2.new(1,-40,0,14)
-_cls.BackgroundColor3=_C.cl
-_cls.Text="×"
-_cls.TextColor3=_C.bt
-_cls.Font=Enum.Font.GothamBlack
-_cls.TextSize=19
-_cls.ZIndex=4
-_cls.Parent=_mf
-_bdr(_cls,1.5,15)
+local CloseBtn = Instance.new("TextButton")
+CloseBtn.Size = UDim2.new(0, 30, 0, 30)
+CloseBtn.Position = UDim2.new(1, -40, 0, 14)
+CloseBtn.BackgroundColor3 = ActiveTheme.card
+CloseBtn.Text = "×"
+CloseBtn.TextColor3 = ActiveTheme.text
+CloseBtn.Font = Enum.Font.GothamBlack
+CloseBtn.TextSize = 19
+CloseBtn.ZIndex = 4
+CloseBtn.Parent = MainFrame
+ApplyThemeBorder(CloseBtn, 1.5, 15, "card")
+RegisterStyled(CloseBtn, "text")
 
-_cls.MouseEnter:Connect(function()
-	_l2:Create(_cls,TweenInfo.new(0.16,Enum.EasingStyle.Back,Enum.EasingDirection.Out),{BackgroundColor3=Color3.fromRGB(235,175,175)}):Play()
+CloseBtn.MouseEnter:Connect(function()
+	TweenService:Create(CloseBtn, TweenInfo.new(0.16, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {BackgroundColor3 = Color3.fromRGB(235, 175, 175)}):Play()
 end)
-_cls.MouseLeave:Connect(function()
-	_l2:Create(_cls,TweenInfo.new(0.16,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{BackgroundColor3=_C.cl}):Play()
+CloseBtn.MouseLeave:Connect(function()
+	TweenService:Create(CloseBtn, TweenInfo.new(0.16, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {BackgroundColor3 = ActiveTheme.card}):Play()
 end)
 
-local _ing=false
-local function _close(cb)
-	if _ing then return end
-	_ing=true
-	_tb.Visible=false
-	_l2:Create(_msc,TweenInfo.new(0.22,Enum.EasingStyle.Quint,Enum.EasingDirection.In),{Scale=0.9}):Play()
-	local fo=_l2:Create(_mf,TweenInfo.new(0.22,Enum.EasingStyle.Quint,Enum.EasingDirection.In),{BackgroundTransparency=1,Position=_mf.Position+UDim2.new(0,0,0,18)})
-	fo:Play()
-	fo.Completed:Connect(function()
-		_g:Destroy()
-		if cb then cb() end
+local isClosing = false
+local function CloseLoader(afterCallback)
+	if isClosing then return end
+	isClosing = true
+	TopBarBtn.Visible = false
+	TweenService:Create(MainScale, TweenInfo.new(0.22, Enum.EasingStyle.Quint, Enum.EasingDirection.In), {Scale = 0.9}):Play()
+	local fadeOut = TweenService:Create(MainFrame, TweenInfo.new(0.22, Enum.EasingStyle.Quint, Enum.EasingDirection.In), {
+		BackgroundTransparency = 1,
+		Position = MainFrame.Position + UDim2.new(0, 0, 0, 18)
+	})
+	fadeOut:Play()
+	fadeOut.Completed:Connect(function()
+		ScreenGui:Destroy()
+		if afterCallback then
+			afterCallback()
+		end
 	end)
 end
 
-local function _setMin(st)
-	if _ing then return end
-	if st then
-		_mf.Visible=false
-		_tb.Position=UDim2.new(0.5,-140,0,-48)
-		_tbsc.Scale=0.9
-		_tb.Visible=true
-		_l2:Create(_tb,TweenInfo.new(0.28,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{Position=UDim2.new(0.5,-140,0,10)}):Play()
-		_l2:Create(_tbsc,TweenInfo.new(0.28,Enum.EasingStyle.Back,Enum.EasingDirection.Out),{Scale=1}):Play()
+local function SetMinimized(minimized)
+	if isClosing then return end
+	if minimized then
+		MainFrame.Visible = false
+		TopBarBtn.Position = UDim2.new(0.5, -140, 0, -48)
+		TopBarScale.Scale = 0.9
+		TopBarBtn.Visible = true
+		TweenService:Create(TopBarBtn, TweenInfo.new(0.28, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {
+			Position = UDim2.new(0.5, -140, 0, 10)
+		}):Play()
+		TweenService:Create(TopBarScale, TweenInfo.new(0.28, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+			Scale = 1
+		}):Play()
 	else
-		_tb.Visible=false
-		_mf.Visible=true
-		_msc.Scale=0.94
-		_l2:Create(_msc,TweenInfo.new(0.26,Enum.EasingStyle.Back,Enum.EasingDirection.Out),{Scale=1}):Play()
+		TopBarBtn.Visible = false
+		MainFrame.Visible = true
+		MainScale.Scale = 0.94
+		TweenService:Create(MainScale, TweenInfo.new(0.26, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+			Scale = 1
+		}):Play()
 	end
 end
 
-_min.MouseButton1Click:Connect(function() _setMin(true); _toast(_b({77,105,110,105,109,105,122,97,100,111,32,101,110,32,98,97,114,114,97,32,115,117,112,101,114,105,111,114,32,102,105,106,97})) end)
-_tb.MouseButton1Click:Connect(function() _setMin(false) end)
-_cls.MouseButton1Click:Connect(function() _close() end)
+MinBtn.MouseButton1Click:Connect(function()
+	SetMinimized(true)
+	ShowToast("Minimizado en barra superior fija")
+end)
 
-_l3.InputBegan:Connect(function(inp,gp)
-	if not gp and inp.KeyCode==Enum.KeyCode.RightShift and not _ing then
-		_setMin(_mf.Visible)
+TopBarBtn.MouseButton1Click:Connect(function()
+	SetMinimized(false)
+end)
+
+CloseBtn.MouseButton1Click:Connect(function()
+	CloseLoader()
+end)
+
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+	if not gameProcessed and input.KeyCode == Enum.KeyCode.RightShift and not isClosing then
+		SetMinimized(MainFrame.Visible)
 	end
 end)
 
-local _tlb=Instance.new("TextLabel")
-_tlb.Size=UDim2.new(0,220,0,30)
-_tlb.Position=UDim2.new(0,22,0,14)
-_tlb.BackgroundTransparency=1
-_tlb.Text=_S.t1
-_tlb.TextColor3=_C.bt
-_tlb.Font=Enum.Font.GothamBlack
-_tlb.TextSize=24
-_tlb.TextXAlignment=Enum.TextXAlignment.Left
-_tlb.ZIndex=2
-_tlb.Parent=_mf
+local TitleLabel = Instance.new("TextLabel")
+TitleLabel.Size = UDim2.new(0, 220, 0, 30)
+TitleLabel.Position = UDim2.new(0, 22, 0, 14)
+TitleLabel.BackgroundTransparency = 1
+TitleLabel.Text = "ZTRACKED"
+TitleLabel.TextColor3 = ActiveTheme.text
+TitleLabel.Font = Enum.Font.GothamBlack
+TitleLabel.TextSize = 24
+TitleLabel.TextXAlignment = Enum.TextXAlignment.Left
+TitleLabel.ZIndex = 2
+TitleLabel.Parent = MainFrame
+RegisterStyled(TitleLabel, "text")
 
-local _vb=Instance.new("Frame")
-_vb.Size=UDim2.new(0,62,0,22)
-_vb.Position=UDim2.new(0,182,0,19)
-_vb.BackgroundColor3=_C.cl
-_vb.BorderSizePixel=0
-_vb.ZIndex=2
-_vb.Parent=_mf
-_bdr(_vb,1.4,7)
+local VersionBadge = Instance.new("Frame")
+VersionBadge.Size = UDim2.new(0, 62, 0, 22)
+VersionBadge.Position = UDim2.new(0, 182, 0, 19)
+VersionBadge.BackgroundColor3 = ActiveTheme.card
+VersionBadge.BorderSizePixel = 0
+VersionBadge.ZIndex = 2
+VersionBadge.Parent = MainFrame
+ApplyThemeBorder(VersionBadge, 1.4, 7, "card")
 
-local _vl=Instance.new("TextLabel")
-_vl.Size=UDim2.new(1,0,1,0)
-_vl.BackgroundTransparency=1
-_vl.Text=_S.t2
-_vl.TextColor3=_C.bt
-_vl.Font=Enum.Font.GothamBlack
-_vl.TextSize=10
-_vl.Parent=_vb
+local VersionLabel = Instance.new("TextLabel")
+VersionLabel.Size = UDim2.new(1, 0, 1, 0)
+VersionLabel.BackgroundTransparency = 1
+VersionLabel.Text = "v:Beta"
+VersionLabel.TextColor3 = ActiveTheme.text
+VersionLabel.Font = Enum.Font.GothamBlack
+VersionLabel.TextSize = 10
+VersionLabel.Parent = VersionBadge
+RegisterStyled(VersionLabel, "text")
 
-local _sub=Instance.new("TextLabel")
-_sub.Size=UDim2.new(0,515,0,16)
-_sub.Position=UDim2.new(0,22,0,45)
-_sub.BackgroundTransparency=1
-_sub.Text=""
-_sub.TextColor3=_C.bt
-_sub.Font=Enum.Font.GothamBold
-_sub.TextSize=9
-_sub.TextXAlignment=Enum.TextXAlignment.Left
-_sub.ZIndex=2
-_sub.Parent=_mf
+local SubTitle = Instance.new("TextLabel")
+SubTitle.Size = UDim2.new(0, 515, 0, 16)
+SubTitle.Position = UDim2.new(0, 22, 0, 45)
+SubTitle.BackgroundTransparency = 1
+SubTitle.Text = "PLACE ID: " .. tostring(game.PlaceId) .. " • PING: --ms • PLAYERS: 0/0 • 00:00"
+SubTitle.TextColor3 = ActiveTheme.text
+SubTitle.Font = Enum.Font.GothamBold
+SubTitle.TextSize = 9
+SubTitle.TextXAlignment = Enum.TextXAlignment.Left
+SubTitle.ZIndex = 2
+SubTitle.Parent = MainFrame
+RegisterStyled(SubTitle, "text")
 
 task.spawn(function()
-	while _g.Parent do
-		local pg=0
-		pcall(function() pg=math.floor(_l6.Network.ServerStatsItem[_b({68,97,116,97,32,80,105,110,103})]:GetValue()) end)
-		local el=math.floor(os.clock()-_st)
-		_sub.Text=string.format(_b({80,76,65,67,69,32,73,68,58,32,37,115,32,226,128,162,32,80,73,78,71,58,32,37,100,109,115,32,226,128,162,32,37,100,47,37,100,32,226,128,162,32,37,48,50,100,58,37,48,50,100,32,226,128,162,32,91,82,105,103,104,116,83,104,105,102,116,93}),tostring(game.PlaceId),pg,#_l1:GetPlayers(),_l1.MaxPlayers,math.floor(el/60),el%60)
+	while ScreenGui.Parent do
+		local pingMs = 0
+		pcall(function()
+			pingMs = math.floor(Stats.Network.ServerStatsItem["Data Ping"]:GetValue())
+		end)
+		local elapsed = math.floor(os.clock() - StartTime)
+		local mins = math.floor(elapsed / 60)
+		local secs = elapsed % 60
+		local pCount = #Players:GetPlayers()
+		local pMax = Players.MaxPlayers
+		SubTitle.Text = string.format("PLACE ID: %s • PING: %dms • %d/%d • %02d:%02d • [RightShift]", tostring(game.PlaceId), pingMs, pCount, pMax, mins, secs)
 		task.wait(1)
 	end
 end)
 
-local _lpnl=Instance.new("Frame")
-_lpnl.Size=UDim2.new(0,315,0,305)
-_lpnl.Position=UDim2.new(0,20,0,70)
-_lpnl.BackgroundColor3=_C.pl
-_lpnl.BorderSizePixel=0
-_lpnl.ClipsDescendants=true
-_lpnl.ZIndex=2
-_lpnl.Parent=_mf
-_bdr(_lpnl,1.7,12)
+local LeftPanel = Instance.new("Frame")
+LeftPanel.Size = UDim2.new(0, 315, 0, 305)
+LeftPanel.Position = UDim2.new(0, 20, 0, 70)
+LeftPanel.BackgroundColor3 = ActiveTheme.panel
+LeftPanel.BorderSizePixel = 0
+LeftPanel.ClipsDescendants = true
+LeftPanel.ZIndex = 2
+LeftPanel.Parent = MainFrame
+ApplyThemeBorder(LeftPanel, 1.7, 12, "panel")
 
-local _t1b=Instance.new("TextButton")
-_t1b.Size=UDim2.new(0,92,0,24)
-_t1b.Position=UDim2.new(0,12,0,10)
-_t1b.BackgroundTransparency=1
-_t1b.Text=_S.t4.."\83"
-_t1b.TextColor3=_C.bt
-_t1b.Font=Enum.Font.GothamBlack
-_t1b.TextSize=10
-_t1b.TextXAlignment=Enum.TextXAlignment.Left
-_t1b.Parent=_lpnl
+local DevTabBtn = Instance.new("TextButton")
+DevTabBtn.Size = UDim2.new(0, 72, 0, 24)
+DevTabBtn.Position = UDim2.new(0, 12, 0, 10)
+DevTabBtn.BackgroundTransparency = 1
+DevTabBtn.Text = "DEVS"
+DevTabBtn.TextColor3 = ActiveTheme.text
+DevTabBtn.Font = Enum.Font.GothamBlack
+DevTabBtn.TextSize = 10
+DevTabBtn.TextXAlignment = Enum.TextXAlignment.Left
+DevTabBtn.Parent = LeftPanel
+RegisterStyled(DevTabBtn, "text")
 
-local _t2b=Instance.new("TextButton")
-_t2b.Size=UDim2.new(0,118,0,24)
-_t2b.Position=UDim2.new(0,106,0,10)
-_t2b.BackgroundTransparency=1
-_t2b.Text=_b({67,65,77,66,73,79,83,32,82,69,67,73,69,78,84,69,83})
-_t2b.TextColor3=_C.bt
-_t2b.Font=Enum.Font.GothamBold
-_t2b.TextSize=10
-_t2b.TextXAlignment=Enum.TextXAlignment.Left
-_t2b.Parent=_lpnl
+local PaletteTabBtn = Instance.new("TextButton")
+PaletteTabBtn.Size = UDim2.new(0, 72, 0, 24)
+PaletteTabBtn.Position = UDim2.new(0, 82, 0, 10)
+PaletteTabBtn.BackgroundTransparency = 1
+PaletteTabBtn.Text = "COLORES"
+PaletteTabBtn.TextColor3 = ActiveTheme.text
+PaletteTabBtn.Font = Enum.Font.GothamBold
+PaletteTabBtn.TextSize = 10
+PaletteTabBtn.TextXAlignment = Enum.TextXAlignment.Left
+PaletteTabBtn.Parent = LeftPanel
+RegisterStyled(PaletteTabBtn, "text")
 
-local _t3b=Instance.new("TextButton")
-_t3b.Size=UDim2.new(0,75,0,24)
-_t3b.Position=UDim2.new(0,228,0,10)
-_t3b.BackgroundTransparency=1
-_t3b.Text=_b({69,83,84,65,68,79})
-_t3b.TextColor3=_C.bt
-_t3b.Font=Enum.Font.GothamBold
-_t3b.TextSize=10
-_t3b.TextXAlignment=Enum.TextXAlignment.Left
-_t3b.Parent=_lpnl
+local ChangelogTabBtn = Instance.new("TextButton")
+ChangelogTabBtn.Size = UDim2.new(0, 92, 0, 24)
+ChangelogTabBtn.Position = UDim2.new(0, 154, 0, 10)
+ChangelogTabBtn.BackgroundTransparency = 1
+ChangelogTabBtn.Text = "CAMBIOS"
+ChangelogTabBtn.TextColor3 = ActiveTheme.text
+ChangelogTabBtn.Font = Enum.Font.GothamBold
+ChangelogTabBtn.TextSize = 10
+ChangelogTabBtn.TextXAlignment = Enum.TextXAlignment.Left
+ChangelogTabBtn.Parent = LeftPanel
+RegisterStyled(ChangelogTabBtn, "text")
 
-local _ind=Instance.new("Frame")
-_ind.Size=UDim2.new(0,78,0,3)
-_ind.Position=UDim2.new(0,12,0,34)
-_ind.BackgroundColor3=_C.br
-_ind.BorderSizePixel=0
-_ind.Parent=_lpnl
-Instance.new("UICorner",_ind).CornerRadius=UDim.new(1,0)
+local InfoTabBtn = Instance.new("TextButton")
+InfoTabBtn.Size = UDim2.new(0, 62, 0, 24)
+InfoTabBtn.Position = UDim2.new(0, 244, 0, 10)
+InfoTabBtn.BackgroundTransparency = 1
+InfoTabBtn.Text = "ESTADO"
+InfoTabBtn.TextColor3 = ActiveTheme.text
+InfoTabBtn.Font = Enum.Font.GothamBold
+InfoTabBtn.TextSize = 10
+InfoTabBtn.TextXAlignment = Enum.TextXAlignment.Left
+InfoTabBtn.Parent = LeftPanel
+RegisterStyled(InfoTabBtn, "text")
 
-local _dc=Instance.new("ScrollingFrame")
-_dc.Size=UDim2.new(1,-20,1,-46)
-_dc.Position=UDim2.new(0,10,0,42)
-_dc.BackgroundTransparency=1
-_dc.BorderSizePixel=0
-_dc.ScrollBarThickness=2
-_dc.ScrollBarImageColor3=_C.br
-_dc.CanvasSize=UDim2.new(0,0,0,160)
-_dc.Visible=true
-_dc.Parent=_lpnl
+local TabIndicator = Instance.new("Frame")
+TabIndicator.Size = UDim2.new(0, 44, 0, 3)
+TabIndicator.Position = UDim2.new(0, 12, 0, 34)
+TabIndicator.BackgroundColor3 = ActiveTheme.borderB
+TabIndicator.BorderSizePixel = 0
+TabIndicator.Parent = LeftPanel
+Instance.new("UICorner", TabIndicator).CornerRadius = UDim.new(1, 0)
+RegisterStyled(TabIndicator, "borderB")
 
-local _dl=Instance.new("UIListLayout")
-_dl.Padding=UDim.new(0,8)
-_dl.SortOrder=Enum.SortOrder.LayoutOrder
-_dl.Parent=_dc
+local DevContainer = Instance.new("ScrollingFrame")
+DevContainer.Size = UDim2.new(1, -20, 1, -46)
+DevContainer.Position = UDim2.new(0, 10, 0, 42)
+DevContainer.BackgroundTransparency = 1
+DevContainer.BorderSizePixel = 0
+DevContainer.ScrollBarThickness = 2
+DevContainer.ScrollBarImageColor3 = ActiveTheme.borderB
+DevContainer.CanvasSize = UDim2.new(0, 0, 0, 160)
+DevContainer.Visible = true
+DevContainer.Parent = LeftPanel
+RegisterStyled(DevContainer, "scroll")
 
-local _lc=Instance.new("Frame")
-_lc.Size=UDim2.new(1,-24,1,-48)
-_lc.Position=UDim2.new(0,12,0,42)
-_lc.BackgroundTransparency=1
-_lc.Visible=false
-_lc.Parent=_lpnl
+local DevLayout = Instance.new("UIListLayout")
+DevLayout.Padding = UDim.new(0, 8)
+DevLayout.SortOrder = Enum.SortOrder.LayoutOrder
+DevLayout.Parent = DevContainer
 
-local _ll=Instance.new("TextLabel")
-_ll.Size=UDim2.new(1,0,1,-36)
-_ll.BackgroundTransparency=1
-_ll.Text=_b({91,43,93,32,85,112,100,97,116,101,32,118,58,66,101,116,97,32,112,117,98,108,105,99,97,100,97,10,91,43,93,32,66,97,114,114,97,32,115,117,112,101,114,105,111,114,32,102,105,106,97,32,110,101,103,114,97,32,121,32,114,111,106,111,32,111,115,99,117,114,111,10,91,43,93,32,76,101,116,114,97,115,32,101,110,32,110,101,103,114,111,32,110,111,114,109,97,108,32,121,32,97,110,105,109,97,99,105,111,110,101,115,10,91,43,93,32,67,111,110,116,97,100,111,114,32,100,101,32,106,117,103,97,100,111,114,101,115,32,121,32,112,101,115,116,97,241,97,32,69,115,116,97,100,111,10,91,43,93,32,218,110,105,99,111,32,100,101,118,101,108,111,112,101,114,58,32,72,101,97,118,101,110})
-_ll.TextColor3=_C.bt
-_ll.Font=Enum.Font.GothamBold
-_ll.TextSize=11
-_ll.TextXAlignment=Enum.TextXAlignment.Left
-_ll.TextYAlignment=Enum.TextYAlignment.Top
-_ll.LineHeight=1.45
-_ll.Parent=_lc
+local PaletteContainer = Instance.new("ScrollingFrame")
+PaletteContainer.Size = UDim2.new(1, -20, 1, -46)
+PaletteContainer.Position = UDim2.new(0, 10, 0, 42)
+PaletteContainer.BackgroundTransparency = 1
+PaletteContainer.BorderSizePixel = 0
+PaletteContainer.ScrollBarThickness = 2
+PaletteContainer.ScrollBarImageColor3 = ActiveTheme.borderB
+PaletteContainer.CanvasSize = UDim2.new(0, 0, 0, #Themes * 46)
+PaletteContainer.Visible = false
+PaletteContainer.Parent = LeftPanel
+RegisterStyled(PaletteContainer, "scroll")
 
-local _rb=Instance.new("TextButton")
-_rb.Size=UDim2.new(1,0,0,30)
-_rb.Position=UDim2.new(0,0,1,-30)
-_rb.BackgroundColor3=_C.cl
-_rb.Text=_b({226,150,182,32,32,82,69,80,79,82,84,65,82,32,66,85,71,32,69,78,32,68,73,83,67,79,82,68})
-_rb.TextColor3=_C.bt
-_rb.Font=Enum.Font.GothamBlack
-_rb.TextSize=10
-_rb.Parent=_lc
-_bdr(_rb,1.5,8)
+local PaletteLayout = Instance.new("UIListLayout")
+PaletteLayout.Padding = UDim.new(0, 6)
+PaletteLayout.SortOrder = Enum.SortOrder.LayoutOrder
+PaletteLayout.Parent = PaletteContainer
 
-_rb.MouseButton1Click:Connect(function()
-	if setclipboard then setclipboard(_S.dc) end
-	_toast(_b({76,105,110,107,32,99,111,112,105,97,100,111,32,112,97,114,97,32,114,101,112,111,114,116,97,114,32,101,110,32,68,105,115,99,111,114,100}))
-end)
-
-local _ic=Instance.new("Frame")
-_ic.Size=UDim2.new(1,-24,1,-48)
-_ic.Position=UDim2.new(0,12,0,42)
-_ic.BackgroundTransparency=1
-_ic.Visible=false
-_ic.Parent=_lpnl
-
-local _icd=Instance.new("Frame")
-_icd.Size=UDim2.new(1,0,0,140)
-_icd.BackgroundColor3=_C.cl
-_icd.BorderSizePixel=0
-_icd.Parent=_ic
-_bdr(_icd,1.5,10)
-
-local _itl=Instance.new("TextLabel")
-_itl.Size=UDim2.new(1,-16,1,-12)
-_itl.Position=UDim2.new(0,8,0,6)
-_itl.BackgroundTransparency=1
-_itl.Text=""
-_itl.TextColor3=_C.bt
-_itl.Font=Enum.Font.GothamBold
-_itl.TextSize=10.5
-_itl.TextXAlignment=Enum.TextXAlignment.Left
-_itl.TextYAlignment=Enum.TextYAlignment.Top
-_itl.LineHeight=1.45
-_itl.Parent=_icd
-
-local _cpb=Instance.new("TextButton")
-_cpb.Size=UDim2.new(0.48,-3,0,30)
-_cpb.Position=UDim2.new(0,0,1,-30)
-_cpb.BackgroundColor3=_C.cl
-_cpb.Text=_b({67,79,80,73,65,82,32,80,76,65,67,69,32,73,68})
-_cpb.TextColor3=_C.bt
-_cpb.Font=Enum.Font.GothamBlack
-_cpb.TextSize=9.5
-_cpb.Parent=_ic
-_bdr(_cpb,1.4,8)
-
-local _rjb=Instance.new("TextButton")
-_rjb.Size=UDim2.new(0.52,-3,0,30)
-_rjb.Position=UDim2.new(0.48,3,1,-30)
-_rjb.BackgroundColor3=_C.cl
-_rjb.Text=_b({82,69,74,79,73,78,32,83,69,82,86,69,82})
-_rjb.TextColor3=_C.bt
-_rjb.Font=Enum.Font.GothamBlack
-_rjb.TextSize=9.5
-_rjb.Parent=_ic
-_bdr(_rjb,1.4,8)
-
-_cpb.MouseButton1Click:Connect(function()
-	if setclipboard then setclipboard(tostring(game.PlaceId)) end
-	_toast(_b({80,108,97,99,101,73,100,32,99,111,112,105,97,100,111,58,32})..tostring(game.PlaceId))
-end)
-_rjb.MouseButton1Click:Connect(function()
-	_toast(_b({82,101,99,111,110,101,99,116,97,110,100,111,32,97,108,32,115,101,114,118,105,100,111,114,46,46,46}))
-	pcall(function() _l5:TeleportToPlaceInstance(game.PlaceId,game.JobId,_lp) end)
-end)
-
-local function _refInfo()
-	local an,_,mt=_act()
-	_itl.Text=string.format(_b({74,85,69,71,79,58,32,37,115,10,80,76,65,67,69,32,73,68,58,32,37,115,10,68,69,84,69,67,67,73,211,78,32,65,85,84,79,58,32,37,115,10,83,67,82,73,80,84,32,65,67,84,73,86,79,58,32,37,115,10,74,79,66,32,73,68,58,32,37,115}),_gt~="" and _gt or _b({68,101,115,99,111,110,111,99,105,100,111}),tostring(game.PlaceId),mt and _b({67,79,73,78,67,73,68,69,78,67,73,65}) or _b({70,65,76,76,66,65,67,75,32,85,78,73,86,69,82,83,65,76}),an,tostring(game.JobId~="" and game.JobId or _b({83,116,117,100,105,111})))
-end
-_refInfo()
-
-local function _sw(k)
-	_dc.Visible=(k==1)
-	_lc.Visible=(k==2)
-	_ic.Visible=(k==3)
-	_t1b.Font=(k==1) and Enum.Font.GothamBlack or Enum.Font.GothamBold
-	_t2b.Font=(k==2) and Enum.Font.GothamBlack or Enum.Font.GothamBold
-	_t3b.Font=(k==3) and Enum.Font.GothamBlack or Enum.Font.GothamBold
-	if k==1 then
-		_l2:Create(_ind,TweenInfo.new(0.22,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{Position=UDim2.new(0,12,0,34),Size=UDim2.new(0,78,0,3)}):Play()
-	elseif k==2 then
-		_l2:Create(_ind,TweenInfo.new(0.22,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{Position=UDim2.new(0,106,0,34),Size=UDim2.new(0,110,0,3)}):Play()
-	else
-		_refInfo()
-		_l2:Create(_ind,TweenInfo.new(0.22,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{Position=UDim2.new(0,228,0,34),Size=UDim2.new(0,52,0,3)}):Play()
+local function ApplyTheme(theme)
+	ActiveTheme = theme
+	for _, entry in ipairs(StyledObjects) do
+		local obj = entry.obj
+		local role = entry.role
+		local grad = entry.grad
+		if grad then
+			grad.Color = ColorSequence.new({
+				ColorSequenceKeypoint.new(0, theme.borderA),
+				ColorSequenceKeypoint.new(0.35, theme.borderB),
+				ColorSequenceKeypoint.new(0.5, theme.accent),
+				ColorSequenceKeypoint.new(0.65, theme.borderB),
+				ColorSequenceKeypoint.new(1, theme.borderA)
+			})
+		end
+		if obj and obj.Parent then
+			if role == "mainBg" then
+				obj.BackgroundColor3 = theme.mainBg
+			elseif role == "panel" then
+				obj.BackgroundColor3 = theme.panel
+			elseif role == "card" then
+				obj.BackgroundColor3 = theme.card
+			elseif role == "text" then
+				obj.TextColor3 = theme.text
+			elseif role == "borderB" then
+				obj.BackgroundColor3 = theme.borderB
+			elseif role == "grid" then
+				obj.BackgroundColor3 = theme.borderB
+			elseif role == "scroll" then
+				obj.ScrollBarImageColor3 = theme.borderB
+			end
+		end
+	end
+	if UpdateModeVisuals then
+		UpdateModeVisuals()
 	end
 end
-_t1b.MouseButton1Click:Connect(function() _sw(1) end)
-_t2b.MouseButton1Click:Connect(function() _sw(2) end)
-_t3b.MouseButton1Click:Connect(function() _sw(3) end)
 
-local function _card(nm,rl,tg,ini,ord)
-	local cd=Instance.new("Frame")
-	cd.LayoutOrder=ord
-	cd.Size=UDim2.new(1,-4,0,64)
-	cd.BackgroundColor3=_C.cl
-	cd.BorderSizePixel=0
-	cd.Parent=_dc
-	_bdr(cd,1.5,10)
+for idx, theme in ipairs(Themes) do
+	local pBtn = Instance.new("TextButton")
+	pBtn.LayoutOrder = idx
+	pBtn.Size = UDim2.new(1, -4, 0, 40)
+	pBtn.BackgroundColor3 = theme.card
+	pBtn.Text = ""
+	pBtn.AutoButtonColor = false
+	pBtn.Parent = PaletteContainer
+	ApplyThemeBorder(pBtn, 1.4, 9)
 
-	local sc=Instance.new("UIScale")
-	sc.Scale=1
-	sc.Parent=cd
+	local swatch = Instance.new("Frame")
+	swatch.Size = UDim2.new(0, 24, 0, 24)
+	swatch.Position = UDim2.new(0, 10, 0.5, -12)
+	swatch.BackgroundColor3 = theme.accent
+	swatch.BorderSizePixel = 0
+	swatch.Parent = pBtn
+	Instance.new("UICorner", swatch).CornerRadius = UDim.new(1, 0)
 
-	local av=Instance.new("Frame")
-	av.Size=UDim2.new(0,42,0,42)
-	av.Position=UDim2.new(0,11,0.5,-21)
-	av.BackgroundColor3=_C.pl
-	av.Parent=cd
-	_bdr(av,1.5,21)
+	local pLbl = Instance.new("TextLabel")
+	pLbl.Size = UDim2.new(1, -46, 1, 0)
+	pLbl.Position = UDim2.new(0, 42, 0, 0)
+	pLbl.BackgroundTransparency = 1
+	pLbl.Text = theme.name
+	pLbl.TextColor3 = theme.text
+	pLbl.Font = Enum.Font.GothamBlack
+	pLbl.TextSize = 11
+	pLbl.TextXAlignment = Enum.TextXAlignment.Left
+	pLbl.Parent = pBtn
 
-	local at=Instance.new("TextLabel")
-	at.Size=UDim2.new(1,0,1,0)
-	at.BackgroundTransparency=1
-	at.Text=ini
-	at.TextColor3=_C.bt
-	at.Font=Enum.Font.GothamBlack
-	at.TextSize=17
-	at.Parent=av
+	pBtn.MouseButton1Click:Connect(function()
+		ApplyTheme(theme)
+		ShowToast("Paleta aplicada: " .. theme.name)
+	end)
+end
 
-	local nl=Instance.new("TextLabel")
-	nl.Size=UDim2.new(1,-130,0,20)
-	nl.Position=UDim2.new(0,62,0,11)
-	nl.BackgroundTransparency=1
-	nl.Text=nm
-	nl.TextColor3=_C.bt
-	nl.Font=Enum.Font.GothamBlack
-	nl.TextSize=14
-	nl.TextXAlignment=Enum.TextXAlignment.Left
-	nl.Parent=cd
+local ChangelogContainer = Instance.new("Frame")
+ChangelogContainer.Size = UDim2.new(1, -24, 1, -48)
+ChangelogContainer.Position = UDim2.new(0, 12, 0, 42)
+ChangelogContainer.BackgroundTransparency = 1
+ChangelogContainer.Visible = false
+ChangelogContainer.Parent = LeftPanel
 
-	local sp=Instance.new("TextLabel")
-	sp.Size=UDim2.new(0,54,0,18)
-	sp.Position=UDim2.new(1,-62,0,12)
-	sp.BackgroundColor3=_C.pl
-	sp.Text=tg
-	sp.TextColor3=_C.bt
-	sp.Font=Enum.Font.GothamBlack
-	sp.TextSize=8.5
-	sp.Parent=cd
-	_bdr(sp,1.2,6)
+local ChangelogText = Instance.new("TextLabel")
+ChangelogText.Size = UDim2.new(1, 0, 1, -36)
+ChangelogText.BackgroundTransparency = 1
+ChangelogText.Text = "[+] Loader renombrado a zTracked\n[+] Bienvenida inicial y paleta de colores\n[+] Link de MM2 actualizado (Family-hud-Update)\n[+] Barra superior fija y pestaña Estado\n[+] Único developer: Heaven"
+ChangelogText.TextColor3 = ActiveTheme.text
+ChangelogText.Font = Enum.Font.GothamBold
+ChangelogText.TextSize = 11
+ChangelogText.TextXAlignment = Enum.TextXAlignment.Left
+ChangelogText.TextYAlignment = Enum.TextYAlignment.Top
+ChangelogText.LineHeight = 1.45
+ChangelogText.Parent = ChangelogContainer
+RegisterStyled(ChangelogText, "text")
 
-	local rll=Instance.new("TextLabel")
-	rll.Size=UDim2.new(1,-72,0,16)
-	rll.Position=UDim2.new(0,62,0,33)
-	rll.BackgroundTransparency=1
-	rll.Text=rl
-	rll.TextColor3=_C.bt
-	rll.Font=Enum.Font.GothamBold
-	rll.TextSize=10
-	rll.TextXAlignment=Enum.TextXAlignment.Left
-	rll.Parent=cd
+local ReportBugBtn = Instance.new("TextButton")
+ReportBugBtn.Size = UDim2.new(1, 0, 0, 30)
+ReportBugBtn.Position = UDim2.new(0, 0, 1, -30)
+ReportBugBtn.BackgroundColor3 = ActiveTheme.card
+ReportBugBtn.Text = "▶  REPORTAR BUG EN DISCORD"
+ReportBugBtn.TextColor3 = ActiveTheme.text
+ReportBugBtn.Font = Enum.Font.GothamBlack
+ReportBugBtn.TextSize = 10
+ReportBugBtn.Parent = ChangelogContainer
+ApplyThemeBorder(ReportBugBtn, 1.5, 8, "card")
+RegisterStyled(ReportBugBtn, "text")
 
-	cd.InputBegan:Connect(function(inp)
-		if inp.UserInputType==Enum.UserInputType.MouseMovement then
-			_l2:Create(sc,TweenInfo.new(0.16,Enum.EasingStyle.Back,Enum.EasingDirection.Out),{Scale=1.02}):Play()
-			_l2:Create(cd,TweenInfo.new(0.16),{BackgroundColor3=_C.ch}):Play()
+ReportBugBtn.MouseButton1Click:Connect(function()
+	if setclipboard then
+		setclipboard(DiscordInvite)
+	end
+	ShowToast("Link copiado para reportar en Discord")
+end)
+
+local InfoContainer = Instance.new("Frame")
+InfoContainer.Size = UDim2.new(1, -24, 1, -48)
+InfoContainer.Position = UDim2.new(0, 12, 0, 42)
+InfoContainer.BackgroundTransparency = 1
+InfoContainer.Visible = false
+InfoContainer.Parent = LeftPanel
+
+local InfoCard = Instance.new("Frame")
+InfoCard.Size = UDim2.new(1, 0, 0, 140)
+InfoCard.BackgroundColor3 = ActiveTheme.card
+InfoCard.BorderSizePixel = 0
+InfoCard.Parent = InfoContainer
+ApplyThemeBorder(InfoCard, 1.5, 10, "card")
+
+local InfoText = Instance.new("TextLabel")
+InfoText.Size = UDim2.new(1, -16, 1, -12)
+InfoText.Position = UDim2.new(0, 8, 0, 6)
+InfoText.BackgroundTransparency = 1
+InfoText.Text = ""
+InfoText.TextColor3 = ActiveTheme.text
+InfoText.Font = Enum.Font.GothamBold
+InfoText.TextSize = 10.5
+InfoText.TextXAlignment = Enum.TextXAlignment.Left
+InfoText.TextYAlignment = Enum.TextYAlignment.Top
+InfoText.LineHeight = 1.45
+InfoText.Parent = InfoCard
+RegisterStyled(InfoText, "text")
+
+local CopyPlaceBtn = Instance.new("TextButton")
+CopyPlaceBtn.Size = UDim2.new(0.48, -3, 0, 30)
+CopyPlaceBtn.Position = UDim2.new(0, 0, 1, -30)
+CopyPlaceBtn.BackgroundColor3 = ActiveTheme.card
+CopyPlaceBtn.Text = "COPIAR PLACE ID"
+CopyPlaceBtn.TextColor3 = ActiveTheme.text
+CopyPlaceBtn.Font = Enum.Font.GothamBlack
+CopyPlaceBtn.TextSize = 9.5
+CopyPlaceBtn.Parent = InfoContainer
+ApplyThemeBorder(CopyPlaceBtn, 1.4, 8, "card")
+RegisterStyled(CopyPlaceBtn, "text")
+
+local RejoinBtn = Instance.new("TextButton")
+RejoinBtn.Size = UDim2.new(0.52, -3, 0, 30)
+RejoinBtn.Position = UDim2.new(0.48, 3, 1, -30)
+RejoinBtn.BackgroundColor3 = ActiveTheme.card
+RejoinBtn.Text = "REJOIN SERVER"
+RejoinBtn.TextColor3 = ActiveTheme.text
+RejoinBtn.Font = Enum.Font.GothamBlack
+RejoinBtn.TextSize = 9.5
+RejoinBtn.Parent = InfoContainer
+ApplyThemeBorder(RejoinBtn, 1.4, 8, "card")
+RegisterStyled(RejoinBtn, "text")
+
+CopyPlaceBtn.MouseButton1Click:Connect(function()
+	if setclipboard then
+		setclipboard(tostring(game.PlaceId))
+	end
+	ShowToast("PlaceId copiado: " .. tostring(game.PlaceId))
+end)
+
+RejoinBtn.MouseButton1Click:Connect(function()
+	ShowToast("Reconectando al servidor...")
+	pcall(function()
+		TeleportService:TeleportToPlaceInstance(game.PlaceId, game.JobId, LocalPlayer)
+	end)
+end)
+
+local function RefreshInfoTab()
+	local activeName, _, matched = GetActiveScriptInfo()
+	local gameTitleSafe = CurrentGameTitle ~= "" and CurrentGameTitle or "Desconocido"
+	InfoText.Text = string.format(
+		"JUEGO: %s\nPLACE ID: %s\nDETECCIÓN AUTO: %s\nSCRIPT ACTIVO: %s\nJOB ID: %s",
+		gameTitleSafe,
+		tostring(game.PlaceId),
+		matched and "COINCIDENCIA" or "FALLBACK UNIVERSAL",
+		activeName,
+		tostring(game.JobId ~= "" and game.JobId or "Studio")
+	)
+end
+
+RefreshInfoTab()
+
+local function SwitchTab(tabKey)
+	DevContainer.Visible = (tabKey == "DEV")
+	PaletteContainer.Visible = (tabKey == "PAL")
+	ChangelogContainer.Visible = (tabKey == "LOG")
+	InfoContainer.Visible = (tabKey == "INFO")
+
+	DevTabBtn.Font = (tabKey == "DEV") and Enum.Font.GothamBlack or Enum.Font.GothamBold
+	PaletteTabBtn.Font = (tabKey == "PAL") and Enum.Font.GothamBlack or Enum.Font.GothamBold
+	ChangelogTabBtn.Font = (tabKey == "LOG") and Enum.Font.GothamBlack or Enum.Font.GothamBold
+	InfoTabBtn.Font = (tabKey == "INFO") and Enum.Font.GothamBlack or Enum.Font.GothamBold
+
+	if tabKey == "DEV" then
+		TweenService:Create(TabIndicator, TweenInfo.new(0.22, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {
+			Position = UDim2.new(0, 12, 0, 34),
+			Size = UDim2.new(0, 42, 0, 3)
+		}):Play()
+	elseif tabKey == "PAL" then
+		TweenService:Create(TabIndicator, TweenInfo.new(0.22, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {
+			Position = UDim2.new(0, 82, 0, 34),
+			Size = UDim2.new(0, 62, 0, 3)
+		}):Play()
+	elseif tabKey == "LOG" then
+		TweenService:Create(TabIndicator, TweenInfo.new(0.22, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {
+			Position = UDim2.new(0, 154, 0, 34),
+			Size = UDim2.new(0, 64, 0, 3)
+		}):Play()
+	else
+		RefreshInfoTab()
+		TweenService:Create(TabIndicator, TweenInfo.new(0.22, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {
+			Position = UDim2.new(0, 244, 0, 34),
+			Size = UDim2.new(0, 50, 0, 3)
+		}):Play()
+	end
+end
+
+DevTabBtn.MouseButton1Click:Connect(function() SwitchTab("DEV") end)
+PaletteTabBtn.MouseButton1Click:Connect(function() SwitchTab("PAL") end)
+ChangelogTabBtn.MouseButton1Click:Connect(function() SwitchTab("LOG") end)
+InfoTabBtn.MouseButton1Click:Connect(function() SwitchTab("INFO") end)
+
+local function CreateDevCard(name, role, statusTag, initial, order)
+	local Card = Instance.new("Frame")
+	Card.LayoutOrder = order
+	Card.Size = UDim2.new(1, -4, 0, 64)
+	Card.BackgroundColor3 = ActiveTheme.card
+	Card.BorderSizePixel = 0
+	Card.Parent = DevContainer
+	ApplyThemeBorder(Card, 1.5, 10, "card")
+
+	local CardScale = Instance.new("UIScale")
+	CardScale.Scale = 1
+	CardScale.Parent = Card
+
+	local Avatar = Instance.new("Frame")
+	Avatar.Size = UDim2.new(0, 42, 0, 42)
+	Avatar.Position = UDim2.new(0, 11, 0.5, -21)
+	Avatar.BackgroundColor3 = ActiveTheme.panel
+	Avatar.Parent = Card
+	ApplyThemeBorder(Avatar, 1.5, 21, "panel")
+
+	local AvatarText = Instance.new("TextLabel")
+	AvatarText.Size = UDim2.new(1, 0, 1, 0)
+	AvatarText.BackgroundTransparency = 1
+	AvatarText.Text = initial
+	AvatarText.TextColor3 = ActiveTheme.text
+	AvatarText.Font = Enum.Font.GothamBlack
+	AvatarText.TextSize = 17
+	AvatarText.Parent = Avatar
+	RegisterStyled(AvatarText, "text")
+
+	local NameLbl = Instance.new("TextLabel")
+	NameLbl.Size = UDim2.new(1, -130, 0, 20)
+	NameLbl.Position = UDim2.new(0, 62, 0, 11)
+	NameLbl.BackgroundTransparency = 1
+	NameLbl.Text = name
+	NameLbl.TextColor3 = ActiveTheme.text
+	NameLbl.Font = Enum.Font.GothamBlack
+	NameLbl.TextSize = 14
+	NameLbl.TextXAlignment = Enum.TextXAlignment.Left
+	NameLbl.Parent = Card
+	RegisterStyled(NameLbl, "text")
+
+	local StatusPill = Instance.new("TextLabel")
+	StatusPill.Size = UDim2.new(0, 54, 0, 18)
+	StatusPill.Position = UDim2.new(1, -62, 0, 12)
+	StatusPill.BackgroundColor3 = ActiveTheme.panel
+	StatusPill.Text = statusTag
+	StatusPill.TextColor3 = ActiveTheme.text
+	StatusPill.Font = Enum.Font.GothamBlack
+	StatusPill.TextSize = 8.5
+	StatusPill.Parent = Card
+	ApplyThemeBorder(StatusPill, 1.2, 6, "panel")
+	RegisterStyled(StatusPill, "text")
+
+	local RoleLbl = Instance.new("TextLabel")
+	RoleLbl.Size = UDim2.new(1, -72, 0, 16)
+	RoleLbl.Position = UDim2.new(0, 62, 0, 33)
+	RoleLbl.BackgroundTransparency = 1
+	RoleLbl.Text = role
+	RoleLbl.TextColor3 = ActiveTheme.text
+	RoleLbl.Font = Enum.Font.GothamBold
+	RoleLbl.TextSize = 10
+	RoleLbl.TextXAlignment = Enum.TextXAlignment.Left
+	RoleLbl.Parent = Card
+	RegisterStyled(RoleLbl, "text")
+
+	Card.InputBegan:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseMovement then
+			TweenService:Create(CardScale, TweenInfo.new(0.16, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Scale = 1.02}):Play()
+			TweenService:Create(Card, TweenInfo.new(0.16), {BackgroundColor3 = ActiveTheme.hover}):Play()
 		end
 	end)
-	cd.InputEnded:Connect(function(inp)
-		if inp.UserInputType==Enum.UserInputType.MouseMovement then
-			_l2:Create(sc,TweenInfo.new(0.16,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{Scale=1}):Play()
-			_l2:Create(cd,TweenInfo.new(0.16),{BackgroundColor3=_C.cl}):Play()
+	Card.InputEnded:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseMovement then
+			TweenService:Create(CardScale, TweenInfo.new(0.16, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {Scale = 1}):Play()
+			TweenService:Create(Card, TweenInfo.new(0.16), {BackgroundColor3 = ActiveTheme.card}):Play()
 		end
 	end)
 end
-_card(_S.t3,_S.t4,_S.t5,_S.t6,1)
 
-local _lh=Instance.new("TextLabel")
-_lh.Size=UDim2.new(0,195,0,16)
-_lh.Position=UDim2.new(0,348,0,70)
-_lh.BackgroundTransparency=1
-_lh.Text=_S.lm
-_lh.TextColor3=_C.bt
-_lh.Font=Enum.Font.GothamBlack
-_lh.TextSize=10
-_lh.TextXAlignment=Enum.TextXAlignment.Left
-_lh.ZIndex=2
-_lh.Parent=_mf
+CreateDevCard("Heaven", "DEVELOPER", "ONLINE", "H", 1)
 
-local _gsl=Instance.new("TextLabel")
-_gsl.Size=UDim2.new(0,195,0,32)
-_gsl.Position=UDim2.new(0,348,0,148)
-_gsl.BackgroundTransparency=1
-_gsl.Text=""
-_gsl.TextColor3=_C.bt
-_gsl.Font=Enum.Font.GothamBold
-_gsl.TextSize=10
-_gsl.TextXAlignment=Enum.TextXAlignment.Left
-_gsl.TextYAlignment=Enum.TextYAlignment.Top
-_gsl.ZIndex=2
-_gsl.Parent=_mf
+local LinksHeader = Instance.new("TextLabel")
+LinksHeader.Size = UDim2.new(0, 195, 0, 16)
+LinksHeader.Position = UDim2.new(0, 348, 0, 70)
+LinksHeader.BackgroundTransparency = 1
+LinksHeader.Text = "LINKS & MODO"
+LinksHeader.TextColor3 = ActiveTheme.text
+LinksHeader.Font = Enum.Font.GothamBlack
+LinksHeader.TextSize = 10
+LinksHeader.TextXAlignment = Enum.TextXAlignment.Left
+LinksHeader.ZIndex = 2
+LinksHeader.Parent = MainFrame
+RegisterStyled(LinksHeader, "text")
 
-local function _refSt()
-	local ln,_,mt=_act()
-	_gsl.Text=(_sm==1 and not mt) and _b({83,73,78,32,83,67,82,73,80,84,32,68,69,68,73,67,65,68,79,10,67,97,114,103,97,114,225,131,161,32,85,78,73,86,69,82,83,65,76}) or (ln.._b({32,76,73,83,84,79,10,65,108,32,112,117,108,115,97,114,32,76,97,117,110,99,104}))
-	_refInfo()
+local GameStatusLabel = Instance.new("TextLabel")
+GameStatusLabel.Size = UDim2.new(0, 195, 0, 32)
+GameStatusLabel.Position = UDim2.new(0, 348, 0, 148)
+GameStatusLabel.BackgroundTransparency = 1
+GameStatusLabel.Text = ""
+GameStatusLabel.TextColor3 = ActiveTheme.text
+GameStatusLabel.Font = Enum.Font.GothamBold
+GameStatusLabel.TextSize = 10
+GameStatusLabel.TextXAlignment = Enum.TextXAlignment.Left
+GameStatusLabel.TextYAlignment = Enum.TextYAlignment.Top
+GameStatusLabel.ZIndex = 2
+GameStatusLabel.Parent = MainFrame
+RegisterStyled(GameStatusLabel, "text")
+
+local function RefreshGameStatusLabel()
+	local labelName, _, matched = GetActiveScriptInfo()
+	if SelectedMode == "AUTO" and not matched then
+		GameStatusLabel.Text = "SIN SCRIPT DEDICADO\nCargará UNIVERSAL"
+	else
+		GameStatusLabel.Text = labelName .. " LISTO\nAl pulsar Launch"
+	end
+	GameStatusLabel.TextColor3 = ActiveTheme.text
+	RefreshInfoTab()
 end
 
-local _mr=Instance.new("Frame")
-_mr.Size=UDim2.new(0,195,0,28)
-_mr.Position=UDim2.new(0,348,0,184)
-_mr.BackgroundTransparency=1
-_mr.ZIndex=2
-_mr.Parent=_mf
+local ModeRow = Instance.new("Frame")
+ModeRow.Size = UDim2.new(0, 195, 0, 28)
+ModeRow.Position = UDim2.new(0, 348, 0, 184)
+ModeRow.BackgroundTransparency = 1
+ModeRow.ZIndex = 2
+ModeRow.Parent = MainFrame
 
-local _mbs={}
-local _ms={
-	{1,_b({65,85,84,79}),0,47},
-	{2,_b({77,77,50}),50,44},
-	{3,_b({70,73,83,67,72}),97,54},
-	{4,_b({85,78,73}),154,41}
+local modeButtons = {}
+local modes = {
+	{ key = "AUTO",  text = "AUTO",  x = 0,   w = 47 },
+	{ key = "MM2",   text = "MM2",   x = 50,  w = 44 },
+	{ key = "FISCH", text = "FISCH", x = 97,  w = 54 },
+	{ key = "UNI",   text = "UNI",   x = 154, w = 41 },
 }
 
-local function _updM()
-	for k,b in pairs(_mbs) do
-		local act=(_sm==k)
-		b.BackgroundColor3=act and _C.ch or _C.pl
-		b.Font=act and Enum.Font.GothamBlack or Enum.Font.GothamBold
-		local st=b:FindFirstChildOfClass("UIStroke")
-		if st then st.Thickness=act and 2.2 or 1.3 end
+UpdateModeVisuals = function()
+	for key, btn in pairs(modeButtons) do
+		local active = (SelectedMode == key)
+		btn.BackgroundColor3 = active and ActiveTheme.hover or ActiveTheme.panel
+		btn.TextColor3 = ActiveTheme.text
+		btn.Font = active and Enum.Font.GothamBlack or Enum.Font.GothamBold
+		local st = btn:FindFirstChildOfClass("UIStroke")
+		if st then
+			st.Thickness = active and 2.2 or 1.3
+		end
 	end
-	_refSt()
+	RefreshGameStatusLabel()
 end
 
-for _,m in ipairs(_ms) do
-	local mb=Instance.new("TextButton")
-	mb.Size=UDim2.new(0,m[4],0,28)
-	mb.Position=UDim2.new(0,m[3],0,0)
-	mb.BackgroundColor3=_C.pl
-	mb.Text=m[2]
-	mb.TextColor3=_C.bt
-	mb.Font=Enum.Font.GothamBold
-	mb.TextSize=8.5
-	mb.Parent=_mr
-	_bdr(mb,1.3,8)
-	mb.MouseButton1Click:Connect(function()
-		_sm=m[1]
-		_updM()
-		_toast(_b({77,111,100,111,32,115,101,108,101,99,99,105,111,110,97,100,111,58,32})..m[2])
+for _, m in ipairs(modes) do
+	local mBtn = Instance.new("TextButton")
+	mBtn.Size = UDim2.new(0, m.w, 0, 28)
+	mBtn.Position = UDim2.new(0, m.x, 0, 0)
+	mBtn.BackgroundColor3 = ActiveTheme.panel
+	mBtn.Text = m.text
+	mBtn.TextColor3 = ActiveTheme.text
+	mBtn.Font = Enum.Font.GothamBold
+	mBtn.TextSize = 8.5
+	mBtn.Parent = ModeRow
+	ApplyThemeBorder(mBtn, 1.3, 8)
+	RegisterStyled(mBtn, "text")
+
+	mBtn.MouseButton1Click:Connect(function()
+		SelectedMode = m.key
+		UpdateModeVisuals()
+		ShowToast("Modo seleccionado: " .. m.text)
 	end)
-	_mbs[m[1]]=mb
+
+	modeButtons[m.key] = mBtn
 end
-_updM()
 
-local function _btn(txt,ic,bc,hc,yp,ht,sh,cb)
-	local b=Instance.new("TextButton")
-	b.Size=UDim2.new(0,195,0,ht)
-	b.Position=UDim2.new(0,348,0,yp)
-	b.BackgroundColor3=bc
-	b.BorderSizePixel=0
-	b.Text=""
-	b.AutoButtonColor=false
-	b.ZIndex=2
-	b.Parent=_mf
+UpdateModeVisuals()
 
-	local sc=Instance.new("UIScale")
-	sc.Scale=1
-	sc.Parent=b
+local function CreateActionButton(text, iconText, yPos, height, withShimmer, callback)
+	local Btn = Instance.new("TextButton")
+	Btn.Size = UDim2.new(0, 195, 0, height)
+	Btn.Position = UDim2.new(0, 348, 0, yPos)
+	Btn.BackgroundColor3 = ActiveTheme.card
+	Btn.BorderSizePixel = 0
+	Btn.Text = ""
+	Btn.AutoButtonColor = false
+	Btn.ZIndex = 2
+	Btn.Parent = MainFrame
+	RegisterStyled(Btn, "card")
 
-	local _,_,gr=_bdr(b,1.8,12)
-	if sh then
+	local BtnScale = Instance.new("UIScale")
+	BtnScale.Scale = 1
+	BtnScale.Parent = Btn
+
+	local _, BtnStroke, bShimmer = ApplyThemeBorder(Btn, 1.8, 12)
+
+	if withShimmer then
 		task.spawn(function()
-			while _g.Parent do
-				gr.Offset=Vector2.new(-1,0)
-				local tw=_l2:Create(gr,TweenInfo.new(1.7,Enum.EasingStyle.Sine,Enum.EasingDirection.InOut),{Offset=Vector2.new(1,0)})
+			while ScreenGui.Parent do
+				bShimmer.Offset = Vector2.new(-1, 0)
+				local tw = TweenService:Create(bShimmer, TweenInfo.new(1.7, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut), {
+					Offset = Vector2.new(1, 0)
+				})
 				tw:Play()
 				tw.Completed:Wait()
 				task.wait(1.2)
@@ -794,77 +1086,110 @@ local function _btn(txt,ic,bc,hc,yp,ht,sh,cb)
 		end)
 	end
 
-	local ib=Instance.new("Frame")
-	ib.Size=UDim2.new(0,28,0,28)
-	ib.Position=UDim2.new(0,11,0.5,-14)
-	ib.BackgroundColor3=_C.pl
-	ib.BorderSizePixel=0
-	ib.ZIndex=3
-	ib.Parent=b
-	_bdr(ib,1.3,8)
+	local IconBadge = Instance.new("Frame")
+	IconBadge.Size = UDim2.new(0, 28, 0, 28)
+	IconBadge.Position = UDim2.new(0, 11, 0.5, -14)
+	IconBadge.BackgroundColor3 = ActiveTheme.panel
+	IconBadge.BorderSizePixel = 0
+	IconBadge.ZIndex = 3
+	IconBadge.Parent = Btn
+	ApplyThemeBorder(IconBadge, 1.3, 8, "panel")
 
-	local il=Instance.new("TextLabel")
-	il.Size=UDim2.new(1,0,1,0)
-	il.BackgroundTransparency=1
-	il.Text=ic
-	il.TextColor3=_C.bt
-	il.Font=Enum.Font.GothamBlack
-	il.TextSize=13
-	il.ZIndex=4
-	il.Parent=ib
+	local Icon = Instance.new("TextLabel")
+	Icon.Size = UDim2.new(1, 0, 1, 0)
+	Icon.BackgroundTransparency = 1
+	Icon.Text = iconText
+	Icon.TextColor3 = ActiveTheme.text
+	Icon.Font = Enum.Font.GothamBlack
+	Icon.TextSize = 13
+	Icon.ZIndex = 4
+	Icon.Parent = IconBadge
+	RegisterStyled(Icon, "text")
 
-	local lb=Instance.new("TextLabel")
-	lb.Size=UDim2.new(1,-50,1,0)
-	lb.Position=UDim2.new(0,47,0,0)
-	lb.BackgroundTransparency=1
-	lb.Text=txt
-	lb.TextColor3=_C.bt
-	lb.Font=Enum.Font.GothamBlack
-	lb.TextSize=12
-	lb.TextXAlignment=Enum.TextXAlignment.Left
-	lb.ZIndex=3
-	lb.Parent=b
+	local Label = Instance.new("TextLabel")
+	Label.Size = UDim2.new(1, -50, 1, 0)
+	Label.Position = UDim2.new(0, 47, 0, 0)
+	Label.BackgroundTransparency = 1
+	Label.Text = text
+	Label.TextColor3 = ActiveTheme.text
+	Label.Font = Enum.Font.GothamBlack
+	Label.TextSize = 12
+	Label.TextXAlignment = Enum.TextXAlignment.Left
+	Label.ZIndex = 3
+	Label.Parent = Btn
+	RegisterStyled(Label, "text")
 
-	b.MouseEnter:Connect(function()
-		_l2:Create(sc,TweenInfo.new(0.16,Enum.EasingStyle.Back,Enum.EasingDirection.Out),{Scale=1.035}):Play()
-		_l2:Create(b,TweenInfo.new(0.16),{BackgroundColor3=hc}):Play()
+	Btn.MouseEnter:Connect(function()
+		TweenService:Create(BtnScale, TweenInfo.new(0.16, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Scale = 1.035}):Play()
+		TweenService:Create(Btn, TweenInfo.new(0.16), {BackgroundColor3 = ActiveTheme.hover}):Play()
 	end)
-	b.MouseLeave:Connect(function()
-		_l2:Create(sc,TweenInfo.new(0.16,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{Scale=1}):Play()
-		_l2:Create(b,TweenInfo.new(0.16),{BackgroundColor3=bc}):Play()
+
+	Btn.MouseLeave:Connect(function()
+		TweenService:Create(BtnScale, TweenInfo.new(0.16, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {Scale = 1}):Play()
+		TweenService:Create(Btn, TweenInfo.new(0.16), {BackgroundColor3 = ActiveTheme.card}):Play()
 	end)
-	b.MouseButton1Down:Connect(function()
-		_l2:Create(sc,TweenInfo.new(0.08),{Scale=0.96}):Play()
+
+	Btn.MouseButton1Down:Connect(function()
+		TweenService:Create(BtnScale, TweenInfo.new(0.08), {Scale = 0.96}):Play()
 	end)
-	b.MouseButton1Up:Connect(function()
-		_l2:Create(sc,TweenInfo.new(0.14,Enum.EasingStyle.Back,Enum.EasingDirection.Out),{Scale=1.035}):Play()
+
+	Btn.MouseButton1Up:Connect(function()
+		TweenService:Create(BtnScale, TweenInfo.new(0.14, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Scale = 1.035}):Play()
 	end)
-	b.MouseButton1Click:Connect(function() cb(lb,il) end)
-	return b
+
+	Btn.MouseButton1Click:Connect(function()
+		callback(Label, Icon)
+	end)
+
+	return Btn
 end
 
-_btn(_S.t7,"\226\150\182",_C.cl,_C.ch,92,46,false,function(lb,il)
-	if setclipboard then setclipboard(_S.dc); lb.Text=_b({161,67,79,80,73,65,68,79,33}); il.Text="\226\156\147" else lb.Text=_b({112,106,82,117,86,102,107,74}) end
-	_toast(_b({68,105,115,99,111,114,100,32,99,111,112,105,97,100,111,58,32}).._S.dc)
-	task.wait(1.8)
-	lb.Text=_S.t7; il.Text="\226\150\182"
-end)
+CreateActionButton(
+	"DISCORD.GG", "▶",
+	92, 46, false,
+	function(lbl, icon)
+		if setclipboard then
+			setclipboard(DiscordInvite)
+			lbl.Text = "¡COPIADO!"
+			icon.Text = "✓"
+		else
+			lbl.Text = "pjRuVfkJ"
+		end
+		ShowToast("Discord copiado: " .. DiscordInvite)
+		task.wait(1.8)
+		lbl.Text = "DISCORD.GG"
+		icon.Text = "▶"
+	end
+)
 
-_btn(_S.t8,"\226\150\182",_C.cl,_C.ch,318,56,true,function(lb,il)
-	if _ing then return end
-	lb.Text=_S.t9; il.Text="\226\143\179"
-	task.wait(0.5)
-	_close(function() _run() end)
-end)
+CreateActionButton(
+	"LAUNCH", "▶",
+	318, 56, true,
+	function(lbl, icon)
+		if isClosing then return end
+		lbl.Text = "CARGANDO..."
+		icon.Text = "⏳"
+		task.wait(0.5)
+		CloseLoader(function()
+			ExecuteOnLaunch()
+		end)
+	end
+)
 
-local _fl=Instance.new("TextLabel")
-_fl.Size=UDim2.new(1,0,0,16)
-_fl.Position=UDim2.new(0,0,1,-24)
-_fl.BackgroundTransparency=1
-_fl.Text=_S.ft
-_fl.TextColor3=_C.bt
-_fl.Font=Enum.Font.GothamBold
-_fl.TextSize=8
-_fl.ZIndex=2
-_fl.Parent=_mf
-end)()
+local FooterLabel = Instance.new("TextLabel")
+FooterLabel.Size = UDim2.new(1, 0, 0, 16)
+FooterLabel.Position = UDim2.new(0, 0, 1, -24)
+FooterLabel.BackgroundTransparency = 1
+FooterLabel.Text = "zTracked • v:Beta • SPECIAL THANKS / BETA TESTERS / COMMUNITY"
+FooterLabel.TextColor3 = ActiveTheme.text
+FooterLabel.Font = Enum.Font.GothamBold
+FooterLabel.TextSize = 8
+FooterLabel.ZIndex = 2
+FooterLabel.Parent = MainFrame
+RegisterStyled(FooterLabel, "text")
+
+task.delay(0.15, function()
+	if ScreenGui.Parent then
+		ShowToast("Bienvenido a zTracked", 2.8)
+	end
+end)
